@@ -3,38 +3,38 @@
 
   # Starflight Dispatch Voices
 
-  **On-demand alien comm and bridge crew voice recordings for *Starflight: Junior Crew* (*Starflight Dispatch*), streamed dynamically so the game client stays compact.**
+  **Voice recordings for *Starflight: Junior Crew* (*Starflight Dispatch*), loaded on demand when lines are spoken so the game download stays small.**
 
   [![Audio: MP3 44.1kHz Mono](https://img.shields.io/badge/Audio-MP3_44.1kHz_Mono-06b6d4?style=flat-square)](#asset-summary)
   [![Bitrate: 128 kbps](https://img.shields.io/badge/Bitrate-128_kbps-0284c7?style=flat-square)](#asset-summary)
-  [![Hash: FNV-1a 32-bit](https://img.shields.io/badge/Hash-FNV--1a_32--bit-f59e0b?style=flat-square)](#client-integration)
-  [![Asset CDN: 1,524 Clips](https://img.shields.io/badge/Asset_CDN-1%2C524_Clips-10b981?style=flat-square)](#dispatch-architecture)
+  [![Hash: FNV-1a 32-bit](https://img.shields.io/badge/Hash-FNV--1a_32--bit-f59e0b?style=flat-square)](#how-the-game-finds-recordings)
+  [![Clips: 1,524 MP3s](https://img.shields.io/badge/Clips-1%2C524_MP3s-10b981?style=flat-square)](#asset-summary)
   [![License: Source-Available Personal-Use](https://img.shields.io/badge/License-Source--Available_Personal--Use-64748b?style=flat-square)](LICENSE.md)
 
-  [Asset Summary](#asset-summary) · [Dispatch Architecture](#dispatch-architecture) · [Client Integration](#client-integration) · [Playback Behavior](#playback-behavior) · [Attribution and License](#attribution-and-license)
+  [Asset Summary](#asset-summary) · [How the Game Finds Recordings](#how-the-game-finds-recordings) · [Client Integration](#client-integration) · [Playback Rules](#playback-rules) · [Attribution and License](#attribution-and-license)
 </div>
 
 ---
 
-Voice pack repository serving voiced alien communications, captain responses, and bridge crew banter for [**Starflight: Junior Crew**](https://github.com/cptjamestiberiouskirk-pixel/starflight-junior-crew-public) (originally developed as *Starflight Dispatch*), an independent fan remake inspired by the 1986 space exploration RPG *Starflight*. Instead of bundling ~194 MiB of audio into the downloadable game archive, the Web Audio client resolves and decodes individual lines from this repository as they are spoken.
+This repository holds voice recordings for [**Starflight: Junior Crew**](https://github.com/cptjamestiberiouskirk-pixel/starflight-junior-crew-public) (originally developed as *Starflight Dispatch*), a fan remake inspired by the 1986 space exploration game *Starflight*. Rather than packaging ~194 MB of audio into the game distribution, the game streams and decodes each line from GitHub as it is spoken.
 
 ## Asset Summary
 
 | Directory | Files | Naming Scheme | Audio Format | Size | Contents |
 | :--- | ---: | :--- | :--- | ---: | :--- |
-| [`aliens/`](aliens/) | **552** | `aliens/<id>.mp3` (`1`–`556`*) | MP3, mono, 44.1 kHz, 128 kbps | **86.55 MiB** (`90,758,391 B`) | Original alien comm table lines and the captain's side of the talk, with a distinct voice per alien race. |
+| [`aliens/`](aliens/) | **552** | `aliens/<id>.mp3` (`1` to `556`*) | MP3, mono, 44.1 kHz, 128 kbps | **86.55 MiB** (`90,758,391 B`) | Original alien comm table lines and the captain's side of the talk, with a distinct voice per alien race. |
 | [`crew/`](crew/) | **972** | `crew/<hash>.mp3` (`8` hex digits) | MP3, mono, 44.1 kHz, 128 kbps | **107.67 MiB** (`112,904,529 B`) | Bridge crew banter indexed by the 32-bit FNV-1a hash of the exact UTF-8 line text. |
-| **Total** | **1,524** | Deterministic zero-manifest paths | MP3, mono, 44.1 kHz, 128 kbps | **194.23 MiB** (`203,662,920 B`) | Complete speakable comm and crew dialogue inventory. |
+| **Total** | **1,524** | Direct ID and text-hash paths | MP3, mono, 44.1 kHz, 128 kbps | **194.23 MiB** (`203,662,920 B`) | All spoken alien comm and crew banter lines. |
 
-*\*Across comm table IDs `1`–`556`, four entries are intentionally unrecorded (`185`, `186`, and `187` are synthesized Mysterion transmissions, and `513` is a non-voiced interface cue), leaving all 552 speakable comm lines voiced.*
+*\*Across comm table IDs `1` to `556`, four entries are intentionally unrecorded (`185`, `186`, and `187` are synthesized Mysterion transmissions, and `513` is a non-voiced interface cue), leaving all 552 speakable comm lines voiced.*
 
-## Dispatch Architecture
+## How the Game Finds Recordings
 
 <p align="center">
-  <img src="docs/dispatch-pipeline.svg" alt="Starflight Dispatch Voice Resolution Pipeline" width="100%" />
+  <img src="docs/dispatch-pipeline.svg" alt="Starflight Dispatch Voice Loading Pipeline" width="100%" />
 </p>
 
-No external JSON manifest is required at runtime. Every voice recording is addressed deterministically either by its integer comm table ID (`aliens/<id>.mp3`) or by the 32-bit FNV-1a hash of its UTF-8 subtitle string (`crew/<hash>.mp3`):
+The game needs no manifest file at runtime. It finds recordings directly by number or text: alien and captain lines use their comm table ID (`aliens/<id>.mp3`), and crew banter uses the 32-bit FNV-1a hash of the line's exact text (`crew/<hash>.mp3`):
 
 ```mermaid
 flowchart LR
@@ -43,7 +43,7 @@ flowchart LR
     B["Crew Banter Text (UTF-8 Bytes)"]
   end
 
-  subgraph Lookup["Zero-Manifest URL Resolution"]
+  subgraph Lookup["File Path Lookup"]
     C["Direct ID Path: aliens/<id>.mp3"]
     D["FNV-1a 32-bit Hash (8-char hex)"]
     E["Content Path: crew/<hash>.mp3"]
@@ -102,18 +102,18 @@ export function resolveCrewVoiceUrl(banterText: string): string {
 //   -> ".../crew/b59ec1c5.mp3"
 ```
 
-## Playback Behavior
+## Playback Rules
 
-In [*Starflight: Junior Crew*](https://github.com/cptjamestiberiouskirk-pixel/starflight-junior-crew-public) (`voice.ts`), audio dispatch follows strict priority and caching rules to keep encounters responsive:
+[*Starflight: Junior Crew*](https://github.com/cptjamestiberiouskirk-pixel/starflight-junior-crew-public) (`voice.ts`) plays clips with these rules:
 
-- **CORS Streaming & Decoding:** Clips are fetched with `mode: 'cors'` and `credentials: 'omit'` and decoded via Web Audio API `decodeAudioData`.
-- **Bounded Memory Footprint:** Separate in-memory LRU caches retain the 40 most recently decoded `AudioBuffer` instances for `aliens/` and 40 for `crew/`.
-- **Sequential Comm Queue:** Alien and captain comm lines play sequentially in encounter order without cutting one another short (up to 3 waiting comm clips; ending an encounter or closing the link clears playback immediately).
-- **Non-Blocking Crew Banter:** Bridge banter never queues—a banter clip plays only when no comm transmission is active or waiting, otherwise remaining subtitle-only.
-- **Silent Graceful Fallback:** Any unrecorded cue or network failure logs a single session warning and stays silent without retrying or interrupting gameplay.
+- **CORS streaming and decoding:** Clips are fetched with `mode: 'cors'` and `credentials: 'omit'` and decoded via Web Audio API `decodeAudioData`.
+- **In-memory cache:** Separate LRU caches retain the 40 most recently decoded `AudioBuffer` instances for `aliens/` and 40 for `crew/`.
+- **Comm queue:** Alien and captain comm lines play in encounter order without cutting one another short (up to 3 waiting comm clips; ending an encounter or closing the link clears playback immediately).
+- **Non-blocking crew banter:** Bridge banter never queues: a banter line plays only when no transmission is active or waiting, otherwise appearing as text only.
+- **Silent fallback when offline:** Any unrecorded cue or network failure logs one warning per session and stays silent without retrying or interrupting gameplay.
 
 ## Attribution and License
 
 - **Provenance & Inspiration:** Original alien communication dialogue and setting elements originate from the 1986 game *Starflight* (developed by Binary Systems and published by Electronic Arts). Voice synthesis and cast recordings were produced offline via ElevenLabs for personal, noncommercial fan-remake play. Full provenance details are documented in [ATTRIBUTION.md](ATTRIBUTION.md).
-- **Personal-Use License:** This repository is provided under the **Source-Available Personal-Use License** in [LICENSE.md](LICENSE.md)—**not** an open-source or permissive redistribution license. Personal, noncommercial play and study are permitted within the scope of [LICENSE.md](LICENSE.md); redistributing, repackaging, training on, or commercially reusing these recordings requires prior written permission and any applicable third-party rights holders' consent.
+- **Personal-Use License:** This repository is provided under the **Source-Available Personal-Use License** in [LICENSE.md](LICENSE.md), not an open-source or permissive redistribution license. Personal, noncommercial play and study are permitted within the scope of [LICENSE.md](LICENSE.md); redistributing, repackaging, training on, or commercially reusing these recordings requires prior written permission and any applicable third-party rights holders' consent.
 - **Issue Reporting & Contributions:** See [CONTRIBUTING.md](CONTRIBUTING.md) for audio bug reporting guidelines and repository terms.
