@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 300" width="880" height="300" role="img" aria-labelledby="pipeline-title pipeline-desc">
+  <title id="pipeline-title">Starflight Dispatch Voice Resolution Pipeline</title>
+  <desc id="pipeline-desc">Diagram showing deterministic on-demand lookup of 552 alien comm MP3s by numeric ID and 972 crew banter MP3s by 32-bit FNV-1a UTF-8 hex hash.</desc>
+  <defs>
+    <linearGradient id="panelBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#131E33"/>
+      <stop offset="100%" stop-color="#0D1526"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Frame -->
+  <rect x="2" y="2" width="876" height="296" rx="14" fill="url(#panelBg)" stroke="#1E293B" stroke-width="2"/>
+
+  <!-- Top Telemetry Header -->
+  <rect x="2" y="2" width="876" height="44" rx="14" fill="#090E1A"/>
+  <line x1="2" y1="46" x2="878" y2="46" stroke="#1E293B" stroke-width="1.5"/>
+  <circle cx="24" cy="24" r="5" fill="#22D3EE"/>
+  <circle cx="42" cy="24" r="5" fill="#F59E0B"/>
+  <circle cx="60" cy="24" r="5" fill="#34D399"/>
+  <text x="82" y="29" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" letter-spacing="1.2">SUBSPACE AUDIO DISPATCH // ON-DEMAND VOICE CDN</text>
+  <text x="856" y="29" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">1,524 MP3 FILES · 194.23 MiB</text>
+
+  <!-- ==================== CHANNEL 1: ALIEN & CAPTAIN COMMS ==================== -->
+  <rect x="24" y="64" width="832" height="86" rx="10" fill="url(#cardBg)" stroke="#1E3A5F" stroke-width="1.5"/>
+  <rect x="24" y="64" width="6" height="86" rx="3" fill="#22D3EE"/>
+
+  <!-- Step 1A -->
+  <rect x="48" y="79" width="210" height="56" rx="8" fill="#0B1324" stroke="#0891B2" stroke-width="1.2"/>
+  <text x="62" y="101" fill="#67E8F9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700">1. COMM TABLE ENTRY</text>
+  <text x="62" y="121" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">lineId: 1 .. 556</text>
+
+  <!-- Arrow 1A -->
+  <line x1="264" y1="107" x2="300" y2="107" stroke="#22D3EE" stroke-width="2"/>
+  <polygon points="300,102 310,107 300,112" fill="#22D3EE"/>
+
+  <!-- Step 2A -->
+  <rect x="316" y="79" width="224" height="56" rx="8" fill="#0B1324" stroke="#1E293B" stroke-width="1.2"/>
+  <text x="330" y="101" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700">2. SEQUENTIAL COMM QUEUE</text>
+  <text x="330" y="121" fill="#CBD5E1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">Priority play · Max 3 queued</text>
+
+  <!-- Arrow 2A -->
+  <line x1="546" y1="107" x2="582" y2="107" stroke="#22D3EE" stroke-width="2"/>
+  <polygon points="582,102 592,107 582,112" fill="#22D3EE"/>
+
+  <!-- Step 3A -->
+  <rect x="598" y="79" width="238" height="56" rx="8" fill="#082F49" stroke="#22D3EE" stroke-width="1.4"/>
+  <text x="612" y="101" fill="#67E8F9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700">3. DIRECT ID STREAM (552)</text>
+  <text x="612" y="121" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700">/aliens/{id}.mp3</text>
+  <!-- Mini Waveform -->
+  <rect x="794" y="96" width="3" height="22" rx="1.5" fill="#67E8F9"/>
+  <rect x="801" y="89" width="3" height="36" rx="1.5" fill="#22D3EE"/>
+  <rect x="808" y="94" width="3" height="26" rx="1.5" fill="#67E8F9"/>
+  <rect x="815" y="100" width="3" height="14" rx="1.5" fill="#22D3EE"/>
+
+  <!-- ==================== CHANNEL 2: BRIDGE CREW BANTER ==================== -->
+  <rect x="24" y="164" width="832" height="86" rx="10" fill="url(#cardBg)" stroke="#45270E" stroke-width="1.5"/>
+  <rect x="24" y="164" width="6" height="86" rx="3" fill="#F59E0B"/>
+
+  <!-- Step 1B -->
+  <rect x="48" y="179" width="210" height="56" rx="8" fill="#0B1324" stroke="#B45309" stroke-width="1.2"/>
+  <text x="62" y="201" fill="#FCD34D" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700">1. BRIDGE BANTER LINE</text>
+  <text x="62" y="221" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">Exact UTF-8 bytes</text>
+
+  <!-- Arrow 1B -->
+  <line x1="264" y1="207" x2="300" y2="207" stroke="#F59E0B" stroke-width="2"/>
+  <polygon points="300,202 310,207 300,212" fill="#F59E0B"/>
+
+  <!-- Step 2B -->
+  <rect x="316" y="179" width="224" height="56" rx="8" fill="#0B1324" stroke="#B45309" stroke-width="1.2"/>
+  <text x="330" y="201" fill="#FCD34D" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700">2. FNV-1a 32-BIT HASH</text>
+  <text x="330" y="221" fill="#CBD5E1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">0x811c9dc5 × 0x01000193</text>
+
+  <!-- Arrow 2B -->
+  <line x1="546" y1="207" x2="582" y2="207" stroke="#F59E0B" stroke-width="2"/>
+  <polygon points="582,202 592,207 582,212" fill="#F59E0B"/>
+
+  <!-- Step 3B -->
+  <rect x="598" y="179" width="238" height="56" rx="8" fill="#3B1D06" stroke="#F59E0B" stroke-width="1.4"/>
+  <text x="612" y="201" fill="#FCD34D" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700">3. CONTENT-ADDRESSED (972)</text>
+  <text x="612" y="221" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700">/crew/{8-hex}.mp3</text>
+  <!-- Mini Waveform -->
+  <rect x="794" y="198" width="3" height="18" rx="1.5" fill="#FCD34D"/>
+  <rect x="801" y="190" width="3" height="34" rx="1.5" fill="#F59E0B"/>
+  <rect x="808" y="194" width="3" height="26" rx="1.5" fill="#FCD34D"/>
+  <rect x="815" y="201" width="3" height="12" rx="1.5" fill="#F59E0B"/>
+
+  <!-- Bottom Codec / Cache Strip -->
+  <text x="24" y="278" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">CODEC: MP3 Mono · 44.1 kHz · 128 kbps CBR</text>
+  <text x="856" y="278" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">CLIENT: Web Audio API decodeAudioData · 40+40 Buffer LRU · Neutral Name Substitution</text>
+</svg>
