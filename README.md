@@ -210,8 +210,6 @@ $a = Get-ChildItem aliens -File; $c = Get-ChildItem crew -File
 1..556 | Where-Object { -not (Test-Path "aliens/$_.mp3") }   # prints 185 186 187 513
 ```
 
-The two feature screens were rendered from the same checks: the render script reads the comm table, hashes the sample lines, checks every file name and frame header, and stops before drawing if any of them disagree.
-
 ## Attribution and license
 
 - **Provenance:** The alien comm dialogue and setting come from the 1986 *Starflight* by Binary Systems, published by Electronic Arts. The bridge banter was written for *Starflight: Junior Crew*. All clips were generated offline with ElevenLabs text-to-speech, with a distinct voice for each alien species and bridge role. [ATTRIBUTION.md](ATTRIBUTION.md) has the full provenance table and rights-holder notes.
