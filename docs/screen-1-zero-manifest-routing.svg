@@ -1,0 +1,244 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 560" width="880" height="560" role="img" aria-labelledby="s1-title s1-desc">
+  <title id="s1-title">Screen 1: Zero-Manifest Audio Routing by Comm ID and FNV-1a Hash</title>
+  <desc id="s1-desc">556-cell comm table matrix colored by 12 alien and captain speakers with Mysterion synth IDs 185 to 187 and UI cue 513 highlighted, paired with an animated UTF-8 FNV-1a hash pipeline verified against five real banter.ts lines on disk.</desc>
+  <defs>
+    <linearGradient id="s1Bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080F1D"/>
+      <stop offset="55%" stop-color="#0B1528"/>
+      <stop offset="100%" stop-color="#101E38"/>
+    </linearGradient>
+    <linearGradient id="s1Card" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#111E36"/>
+      <stop offset="100%" stop-color="#0A1222"/>
+    </linearGradient>
+    <linearGradient id="scanBeam" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#67E8F9" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="s1Grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#182844" stroke-width="0.7" opacity="0.5"/>
+    </pattern>
+  </defs>
+
+  <style>
+    @keyframes matrixScan {
+      0% { transform: translateY(0px); opacity: 0; }
+      8% { opacity: 1; }
+      88% { transform: translateY(202px); opacity: 1; }
+      96%, 100% { transform: translateY(202px); opacity: 0; }
+    }
+    @keyframes beaconPulse {
+      0%, 100% { stroke-opacity: 0.45; }
+      50% { stroke-opacity: 1; }
+    }
+    @keyframes fnvHop1 {
+      0%, 8% { transform: translateX(0px); opacity: 0; }
+      12% { opacity: 1; }
+      38% { transform: translateX(20px); opacity: 1; }
+      44%, 100% { transform: translateX(20px); opacity: 0; }
+    }
+    @keyframes fnvHop2 {
+      0%, 42% { transform: translateX(0px); opacity: 0; }
+      46% { opacity: 1; }
+      74% { transform: translateX(20px); opacity: 1; }
+      80%, 100% { transform: translateX(20px); opacity: 0; }
+    }
+    @keyframes pair1 { 0%, 18% { opacity: 1; } 22%, 98% { opacity: 0.72; } 100% { opacity: 1; } }
+    @keyframes pair2 { 0%, 18% { opacity: 0.72; } 22%, 38% { opacity: 1; } 42%, 100% { opacity: 0.72; } }
+    @keyframes pair3 { 0%, 38% { opacity: 0.72; } 42%, 58% { opacity: 1; } 62%, 100% { opacity: 0.72; } }
+    @keyframes pair4 { 0%, 58% { opacity: 0.72; } 62%, 78% { opacity: 1; } 82%, 100% { opacity: 0.72; } }
+    @keyframes pair5 { 0%, 78% { opacity: 0.72; } 82%, 98% { opacity: 1; } 100% { opacity: 0.72; } }
+
+    .scan-bar { animation: matrixScan 7.5s linear infinite; }
+    .special-ring { animation: beaconPulse 2.2s ease-in-out infinite; }
+    .fnv-p1 { animation: fnvHop1 3.6s linear infinite; }
+    .fnv-p2 { animation: fnvHop2 3.6s linear infinite; }
+    .pr-1 { animation: pair1 10s ease-in-out infinite; }
+    .pr-2 { animation: pair2 10s ease-in-out infinite; }
+    .pr-3 { animation: pair3 10s ease-in-out infinite; }
+    .pr-4 { animation: pair4 10s ease-in-out infinite; }
+    .pr-5 { animation: pair5 10s ease-in-out infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .scan-bar, .special-ring, .fnv-p1, .fnv-p2,
+      .pr-1, .pr-2, .pr-3, .pr-4, .pr-5 {
+        animation: none !important;
+      }
+      .scan-bar, .fnv-p1, .fnv-p2 { opacity: 0 !important; }
+    }
+  </style>
+
+  <!-- Outer Frame -->
+  <rect x="2" y="2" width="876" height="556" rx="14" fill="url(#s1Bg)" stroke="#24385B" stroke-width="2"/>
+  <rect x="4" y="44" width="872" height="512" rx="12" fill="url(#s1Grid)"/>
+
+  <!-- Top Telemetry Bar -->
+  <rect x="3" y="3" width="874" height="40" rx="13" fill="#070D19"/>
+  <line x1="3" y1="43" x2="877" y2="43" stroke="#1E2F4D" stroke-width="1.5"/>
+  <rect x="18" y="12" width="46" height="22" rx="11" fill="#0C2A44" stroke="#0284C7" stroke-width="1"/>
+  <text x="41" y="27" text-anchor="middle" fill="#67E8F9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700">1 / 2</text>
+  <text x="76" y="27" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.2" font-weight="700" letter-spacing="0.8">ZERO-MANIFEST ROUTING // COMM IDs &amp; FNV-1a CONTENT ADDRESSES</text>
+  <text x="860" y="27" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">194.23 MiB OUT OF BUNDLE</text>
+
+  <!-- 5 Verified Stat Cards -->
+  <g transform="translate(18, 52)">
+      <rect width="162" height="48" rx="9" fill="#0C1628" stroke="#1E3354" stroke-width="1.2"/>
+      <text x="12" y="21" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14.5" font-weight="700">1,524</text>
+      <text x="12" y="38" fill="#94A3B8" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="10.8">MP3 files on disk</text>
+    </g>
+  <g transform="translate(189, 52)">
+      <rect width="162" height="48" rx="9" fill="#0C1628" stroke="#1E3354" stroke-width="1.2"/>
+      <text x="12" y="21" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14.5" font-weight="700">194.23 MiB</text>
+      <text x="12" y="38" fill="#94A3B8" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="10.8">203,662,920 bytes</text>
+    </g>
+  <g transform="translate(360, 52)">
+      <rect width="162" height="48" rx="9" fill="#0C1628" stroke="#1E3354" stroke-width="1.2"/>
+      <text x="12" y="21" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14.5" font-weight="700">~3.5 h</text>
+      <text x="12" y="38" fill="#94A3B8" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="10.8">speech at 128 kbps</text>
+    </g>
+  <g transform="translate(531, 52)">
+      <rect width="162" height="48" rx="9" fill="#0C1628" stroke="#1E3354" stroke-width="1.2"/>
+      <text x="12" y="21" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14.5" font-weight="700">MPEG-1 L3</text>
+      <text x="12" y="38" fill="#94A3B8" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="10.8">128k · 44.1 kHz · mono</text>
+    </g>
+  <g transform="translate(702, 52)">
+      <rect width="162" height="48" rx="9" fill="#0C1628" stroke="#1E3354" stroke-width="1.2"/>
+      <text x="12" y="21" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14.5" font-weight="700">0 manifests</text>
+      <text x="12" y="38" fill="#94A3B8" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="10.8">addressed by content</text>
+    </g>
+
+  <!-- LEFT CARD: 556-CELL COMM TABLE MATRIX -->
+  <rect x="18" y="112" width="412" height="414" rx="12" fill="url(#s1Card)" stroke="#1E3A5F" stroke-width="1.5"/>
+  <text x="33" y="135" fill="#F8FAFC" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="13" font-weight="700">aliens/&lt;id&gt;.mp3 · Comm Table IDs</text>
+  <rect x="286" y="120" width="130" height="20" rx="10" fill="#082F49" stroke="#0284C7" stroke-width="1"/>
+  <text x="351" y="134" text-anchor="middle" fill="#67E8F9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" font-weight="700">552 · 86.55 MiB</text>
+  <line x1="30" y1="145" x2="418" y2="145" stroke="#1B2E4B" stroke-width="1"/>
+
+  <!-- 552 Recorded Cells Grouped by Speaker Color -->
+  <g opacity="0.92">
+    <path d="M33,154h10v10h-10ZM45,154h10v10h-10ZM57,154h10v10h-10ZM69,154h10v10h-10ZM81,154h10v10h-10ZM93,154h10v10h-10ZM105,154h10v10h-10ZM117,154h10v10h-10ZM129,154h10v10h-10ZM141,154h10v10h-10ZM153,154h10v10h-10ZM165,154h10v10h-10ZM177,154h10v10h-10ZM189,154h10v10h-10ZM201,154h10v10h-10ZM213,154h10v10h-10ZM225,154h10v10h-10ZM237,154h10v10h-10ZM249,154h10v10h-10ZM261,154h10v10h-10ZM273,154h10v10h-10ZM285,154h10v10h-10ZM297,154h10v10h-10ZM309,154h10v10h-10ZM321,154h10v10h-10ZM333,154h10v10h-10ZM345,154h10v10h-10ZM357,154h10v10h-10ZM369,154h10v10h-10ZM381,154h10v10h-10ZM393,154h10v10h-10ZM405,154h10v10h-10ZM33,166h10v10h-10ZM45,166h10v10h-10ZM57,166h10v10h-10ZM69,166h10v10h-10ZM81,166h10v10h-10ZM93,166h10v10h-10ZM105,166h10v10h-10ZM117,166h10v10h-10ZM129,166h10v10h-10ZM141,166h10v10h-10ZM153,166h10v10h-10ZM165,166h10v10h-10ZM177,166h10v10h-10ZM189,166h10v10h-10ZM201,166h10v10h-10ZM213,166h10v10h-10ZM225,166h10v10h-10ZM237,166h10v10h-10ZM249,166h10v10h-10ZM261,166h10v10h-10ZM273,166h10v10h-10ZM285,166h10v10h-10ZM297,166h10v10h-10ZM309,166h10v10h-10ZM321,166h10v10h-10ZM333,166h10v10h-10ZM345,166h10v10h-10ZM357,166h10v10h-10ZM369,166h10v10h-10ZM381,166h10v10h-10ZM393,166h10v10h-10ZM405,166h10v10h-10ZM33,178h10v10h-10ZM45,178h10v10h-10ZM57,178h10v10h-10ZM69,178h10v10h-10ZM81,178h10v10h-10ZM93,178h10v10h-10ZM105,178h10v10h-10ZM117,178h10v10h-10ZM129,178h10v10h-10ZM141,178h10v10h-10ZM153,178h10v10h-10ZM165,178h10v10h-10Z" fill="#34d399"/>
+    <path d="M177,178h10v10h-10ZM189,178h10v10h-10ZM201,178h10v10h-10ZM213,178h10v10h-10ZM225,178h10v10h-10ZM237,178h10v10h-10ZM249,178h10v10h-10ZM261,178h10v10h-10ZM273,178h10v10h-10ZM285,178h10v10h-10ZM297,178h10v10h-10ZM309,178h10v10h-10ZM321,178h10v10h-10ZM333,178h10v10h-10ZM345,178h10v10h-10ZM357,178h10v10h-10ZM369,178h10v10h-10ZM381,178h10v10h-10ZM393,178h10v10h-10Z" fill="#f472b6"/>
+    <path d="M405,178h10v10h-10ZM33,190h10v10h-10ZM45,190h10v10h-10ZM57,190h10v10h-10ZM69,190h10v10h-10ZM81,190h10v10h-10ZM93,190h10v10h-10ZM105,190h10v10h-10ZM117,190h10v10h-10ZM129,190h10v10h-10ZM141,190h10v10h-10ZM153,190h10v10h-10ZM165,190h10v10h-10ZM177,190h10v10h-10ZM189,190h10v10h-10ZM201,190h10v10h-10ZM213,190h10v10h-10ZM225,190h10v10h-10ZM237,190h10v10h-10ZM249,190h10v10h-10ZM261,190h10v10h-10ZM273,190h10v10h-10ZM285,190h10v10h-10ZM297,190h10v10h-10ZM309,190h10v10h-10ZM321,190h10v10h-10ZM333,190h10v10h-10ZM345,190h10v10h-10ZM357,190h10v10h-10ZM369,190h10v10h-10ZM381,190h10v10h-10ZM393,190h10v10h-10ZM405,190h10v10h-10ZM33,202h10v10h-10ZM45,202h10v10h-10ZM57,202h10v10h-10ZM69,202h10v10h-10ZM81,202h10v10h-10ZM93,202h10v10h-10ZM105,202h10v10h-10ZM117,202h10v10h-10ZM129,202h10v10h-10ZM141,202h10v10h-10ZM153,202h10v10h-10ZM165,202h10v10h-10ZM177,202h10v10h-10ZM189,202h10v10h-10ZM201,202h10v10h-10ZM213,202h10v10h-10ZM225,202h10v10h-10ZM237,202h10v10h-10ZM249,202h10v10h-10ZM261,202h10v10h-10ZM273,202h10v10h-10ZM285,202h10v10h-10ZM297,202h10v10h-10ZM309,202h10v10h-10ZM321,202h10v10h-10ZM333,202h10v10h-10ZM345,202h10v10h-10ZM357,202h10v10h-10ZM369,202h10v10h-10ZM381,202h10v10h-10ZM393,202h10v10h-10ZM405,202h10v10h-10ZM33,214h10v10h-10ZM45,214h10v10h-10ZM57,214h10v10h-10ZM69,214h10v10h-10ZM81,214h10v10h-10ZM93,214h10v10h-10ZM105,214h10v10h-10ZM117,214h10v10h-10ZM129,214h10v10h-10ZM141,214h10v10h-10ZM153,214h10v10h-10ZM165,214h10v10h-10ZM177,214h10v10h-10ZM189,214h10v10h-10ZM201,214h10v10h-10ZM213,214h10v10h-10ZM225,214h10v10h-10ZM237,214h10v10h-10ZM249,214h10v10h-10ZM261,214h10v10h-10ZM273,214h10v10h-10ZM285,214h10v10h-10ZM297,214h10v10h-10ZM309,214h10v10h-10Z" fill="#60a5fa"/>
+    <path d="M357,214h10v10h-10ZM369,214h10v10h-10ZM381,214h10v10h-10ZM393,214h10v10h-10ZM405,214h10v10h-10ZM33,226h10v10h-10ZM45,226h10v10h-10ZM57,226h10v10h-10Z" fill="#fbbf24"/>
+    <path d="M69,226h10v10h-10ZM81,226h10v10h-10ZM93,226h10v10h-10ZM105,226h10v10h-10ZM117,226h10v10h-10ZM129,226h10v10h-10ZM141,226h10v10h-10ZM153,226h10v10h-10ZM165,226h10v10h-10ZM177,226h10v10h-10ZM189,226h10v10h-10ZM201,226h10v10h-10ZM213,226h10v10h-10ZM225,226h10v10h-10ZM237,226h10v10h-10ZM249,226h10v10h-10ZM261,226h10v10h-10ZM273,226h10v10h-10ZM285,226h10v10h-10ZM297,226h10v10h-10ZM309,226h10v10h-10ZM321,226h10v10h-10ZM333,226h10v10h-10ZM345,226h10v10h-10ZM357,226h10v10h-10ZM369,226h10v10h-10ZM381,226h10v10h-10ZM393,226h10v10h-10ZM405,226h10v10h-10ZM33,238h10v10h-10ZM45,238h10v10h-10ZM57,238h10v10h-10ZM69,238h10v10h-10ZM81,238h10v10h-10ZM93,238h10v10h-10ZM105,238h10v10h-10ZM117,238h10v10h-10ZM129,238h10v10h-10ZM141,238h10v10h-10ZM153,238h10v10h-10ZM165,238h10v10h-10ZM177,238h10v10h-10ZM189,238h10v10h-10ZM201,238h10v10h-10ZM213,238h10v10h-10ZM225,238h10v10h-10ZM237,238h10v10h-10ZM249,238h10v10h-10ZM261,238h10v10h-10ZM273,238h10v10h-10ZM285,238h10v10h-10ZM297,238h10v10h-10ZM309,238h10v10h-10ZM321,238h10v10h-10ZM333,238h10v10h-10ZM345,238h10v10h-10ZM357,238h10v10h-10ZM369,238h10v10h-10ZM381,238h10v10h-10ZM393,238h10v10h-10ZM405,238h10v10h-10ZM33,250h10v10h-10ZM45,250h10v10h-10ZM57,250h10v10h-10ZM69,250h10v10h-10ZM81,250h10v10h-10ZM93,250h10v10h-10ZM105,250h10v10h-10ZM117,250h10v10h-10ZM129,250h10v10h-10ZM141,250h10v10h-10ZM153,250h10v10h-10ZM165,250h10v10h-10ZM177,250h10v10h-10ZM189,250h10v10h-10ZM201,250h10v10h-10ZM213,250h10v10h-10ZM225,250h10v10h-10ZM237,250h10v10h-10ZM249,250h10v10h-10ZM261,250h10v10h-10ZM273,250h10v10h-10ZM285,250h10v10h-10ZM297,250h10v10h-10ZM309,250h10v10h-10ZM321,250h10v10h-10ZM333,250h10v10h-10ZM345,250h10v10h-10ZM357,250h10v10h-10ZM369,250h10v10h-10ZM381,250h10v10h-10ZM393,250h10v10h-10ZM405,250h10v10h-10ZM33,262h10v10h-10ZM45,262h10v10h-10ZM57,262h10v10h-10ZM69,262h10v10h-10ZM81,262h10v10h-10ZM93,262h10v10h-10ZM105,262h10v10h-10ZM117,262h10v10h-10Z" fill="#a3e635"/>
+    <path d="M129,262h10v10h-10ZM141,262h10v10h-10ZM153,262h10v10h-10ZM165,262h10v10h-10ZM177,262h10v10h-10ZM189,262h10v10h-10ZM201,262h10v10h-10ZM213,262h10v10h-10ZM225,262h10v10h-10ZM237,262h10v10h-10ZM249,262h10v10h-10ZM261,262h10v10h-10ZM273,262h10v10h-10ZM285,262h10v10h-10ZM297,262h10v10h-10ZM309,262h10v10h-10ZM321,262h10v10h-10ZM333,262h10v10h-10ZM345,262h10v10h-10ZM357,262h10v10h-10ZM369,262h10v10h-10ZM381,262h10v10h-10ZM393,262h10v10h-10ZM405,262h10v10h-10ZM33,274h10v10h-10ZM45,274h10v10h-10ZM57,274h10v10h-10ZM69,274h10v10h-10ZM81,274h10v10h-10ZM93,274h10v10h-10ZM105,274h10v10h-10ZM117,274h10v10h-10ZM129,274h10v10h-10ZM141,274h10v10h-10ZM153,274h10v10h-10ZM165,274h10v10h-10ZM177,274h10v10h-10ZM189,274h10v10h-10ZM201,274h10v10h-10ZM213,274h10v10h-10ZM225,274h10v10h-10ZM237,274h10v10h-10ZM249,274h10v10h-10ZM261,274h10v10h-10ZM273,274h10v10h-10ZM285,274h10v10h-10ZM297,274h10v10h-10ZM309,274h10v10h-10ZM321,274h10v10h-10ZM333,274h10v10h-10ZM345,274h10v10h-10ZM357,274h10v10h-10ZM369,274h10v10h-10ZM381,274h10v10h-10ZM393,274h10v10h-10ZM405,274h10v10h-10ZM33,286h10v10h-10ZM45,286h10v10h-10ZM57,286h10v10h-10ZM69,286h10v10h-10ZM81,286h10v10h-10ZM93,286h10v10h-10ZM105,286h10v10h-10ZM117,286h10v10h-10ZM129,286h10v10h-10ZM141,286h10v10h-10ZM153,286h10v10h-10ZM165,286h10v10h-10ZM177,286h10v10h-10ZM189,286h10v10h-10ZM201,286h10v10h-10ZM213,286h10v10h-10ZM225,286h10v10h-10ZM237,286h10v10h-10ZM249,286h10v10h-10ZM261,286h10v10h-10ZM273,286h10v10h-10ZM285,286h10v10h-10ZM297,286h10v10h-10ZM309,286h10v10h-10ZM321,286h10v10h-10ZM333,286h10v10h-10ZM345,286h10v10h-10ZM357,286h10v10h-10ZM369,286h10v10h-10ZM381,286h10v10h-10ZM393,286h10v10h-10ZM405,286h10v10h-10ZM33,298h10v10h-10ZM45,298h10v10h-10ZM57,298h10v10h-10ZM69,298h10v10h-10ZM81,298h10v10h-10ZM93,298h10v10h-10ZM105,298h10v10h-10ZM117,298h10v10h-10ZM129,298h10v10h-10ZM141,298h10v10h-10ZM153,298h10v10h-10ZM165,298h10v10h-10Z" fill="#fb923c"/>
+    <path d="M177,298h10v10h-10ZM189,298h10v10h-10ZM201,298h10v10h-10ZM213,298h10v10h-10ZM225,298h10v10h-10ZM237,298h10v10h-10ZM249,298h10v10h-10ZM261,298h10v10h-10ZM273,298h10v10h-10ZM285,298h10v10h-10ZM297,298h10v10h-10ZM309,298h10v10h-10ZM321,298h10v10h-10ZM333,298h10v10h-10ZM345,298h10v10h-10ZM357,298h10v10h-10ZM369,298h10v10h-10ZM381,298h10v10h-10ZM393,298h10v10h-10ZM405,298h10v10h-10ZM33,310h10v10h-10ZM45,310h10v10h-10ZM57,310h10v10h-10ZM69,310h10v10h-10ZM81,310h10v10h-10ZM93,310h10v10h-10ZM105,310h10v10h-10ZM117,310h10v10h-10ZM129,310h10v10h-10ZM141,310h10v10h-10ZM153,310h10v10h-10ZM165,310h10v10h-10ZM177,310h10v10h-10ZM189,310h10v10h-10ZM201,310h10v10h-10ZM213,310h10v10h-10ZM225,310h10v10h-10ZM237,310h10v10h-10ZM249,310h10v10h-10ZM261,310h10v10h-10ZM273,310h10v10h-10ZM285,310h10v10h-10ZM297,310h10v10h-10ZM309,310h10v10h-10ZM321,310h10v10h-10ZM333,310h10v10h-10ZM345,310h10v10h-10ZM357,310h10v10h-10ZM369,310h10v10h-10ZM381,310h10v10h-10ZM393,310h10v10h-10ZM405,310h10v10h-10ZM33,322h10v10h-10ZM45,322h10v10h-10ZM57,322h10v10h-10ZM69,322h10v10h-10ZM81,322h10v10h-10ZM93,322h10v10h-10ZM105,322h10v10h-10ZM117,322h10v10h-10ZM129,322h10v10h-10ZM141,322h10v10h-10ZM153,322h10v10h-10ZM165,322h10v10h-10ZM177,322h10v10h-10ZM189,322h10v10h-10ZM201,322h10v10h-10ZM213,322h10v10h-10ZM225,322h10v10h-10ZM237,322h10v10h-10ZM249,322h10v10h-10ZM261,322h10v10h-10ZM273,322h10v10h-10ZM285,322h10v10h-10ZM297,322h10v10h-10ZM309,322h10v10h-10ZM321,322h10v10h-10ZM333,322h10v10h-10ZM345,322h10v10h-10ZM357,322h10v10h-10ZM369,322h10v10h-10ZM381,322h10v10h-10ZM393,322h10v10h-10ZM405,322h10v10h-10ZM33,334h10v10h-10ZM45,334h10v10h-10ZM57,334h10v10h-10ZM69,334h10v10h-10ZM81,334h10v10h-10ZM93,334h10v10h-10ZM105,334h10v10h-10ZM117,334h10v10h-10ZM129,334h10v10h-10ZM141,334h10v10h-10ZM153,334h10v10h-10ZM165,334h10v10h-10ZM177,334h10v10h-10ZM189,334h10v10h-10ZM201,334h10v10h-10ZM213,334h10v10h-10ZM225,334h10v10h-10ZM237,334h10v10h-10ZM249,334h10v10h-10ZM261,334h10v10h-10ZM273,334h10v10h-10Z" fill="#22d3ee"/>
+    <path d="M285,334h10v10h-10ZM297,334h10v10h-10Z" fill="#0891b2"/>
+    <path d="M309,334h10v10h-10ZM321,334h10v10h-10ZM333,334h10v10h-10ZM345,334h10v10h-10ZM357,334h10v10h-10ZM369,334h10v10h-10ZM381,334h10v10h-10ZM393,334h10v10h-10ZM405,334h10v10h-10Z" fill="#e879f9"/>
+    <path d="M45,346h10v10h-10ZM57,346h10v10h-10ZM69,346h10v10h-10ZM81,346h10v10h-10ZM93,346h10v10h-10ZM105,346h10v10h-10ZM117,346h10v10h-10ZM129,346h10v10h-10ZM141,346h10v10h-10ZM153,346h10v10h-10ZM165,346h10v10h-10ZM177,346h10v10h-10ZM189,346h10v10h-10ZM201,346h10v10h-10ZM213,346h10v10h-10ZM225,346h10v10h-10ZM237,346h10v10h-10ZM249,346h10v10h-10ZM261,346h10v10h-10ZM273,346h10v10h-10ZM285,346h10v10h-10ZM297,346h10v10h-10ZM309,346h10v10h-10ZM321,346h10v10h-10ZM333,346h10v10h-10ZM345,346h10v10h-10ZM357,346h10v10h-10ZM369,346h10v10h-10ZM381,346h10v10h-10ZM393,346h10v10h-10ZM405,346h10v10h-10ZM33,358h10v10h-10ZM45,358h10v10h-10ZM57,358h10v10h-10ZM69,358h10v10h-10ZM81,358h10v10h-10ZM93,358h10v10h-10Z" fill="#e2e8f0"/>
+    <path d="M105,358h10v10h-10ZM117,358h10v10h-10ZM129,358h10v10h-10ZM141,358h10v10h-10ZM153,358h10v10h-10ZM165,358h10v10h-10Z" fill="#a8a29e"/>
+  </g>
+
+  <!-- 4 Unrecorded Special Cells (185, 186, 187 Mysterions + 513 UI Cue) -->
+  <rect class="special-ring" x="321" y="214" width="10" height="10" rx="2" fill="#4C1D95" stroke="#C4B5FD" stroke-width="1.6"/>
+  <rect class="special-ring" x="333" y="214" width="10" height="10" rx="2" fill="#4C1D95" stroke="#C4B5FD" stroke-width="1.6"/>
+  <rect class="special-ring" x="345" y="214" width="10" height="10" rx="2" fill="#4C1D95" stroke="#C4B5FD" stroke-width="1.6"/>
+  <rect class="special-ring" x="33" y="346" width="10" height="10" rx="2" fill="#1F0910" stroke="#F87171" stroke-width="1.8"/>
+
+  <!-- Animated Horizontal Matrix Scanner -->
+  <rect class="scan-bar" x="31" y="154" width="386" height="12" rx="3" fill="url(#scanBeam)"/>
+
+  <!-- 12-Speaker Legend -->
+  <rect x="33" y="373" width="9" height="9" rx="2" fill="#34d399"/><text x="47" y="381" fill="#CBD5E1" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="10.2">Elowan <tspan fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="700">76</tspan></text>
+    <rect x="162" y="373" width="9" height="9" rx="2" fill="#f472b6"/><text x="176" y="381" fill="#CBD5E1" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="10.2">Gazurtoid <tspan fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="700">19</tspan></text>
+    <rect x="291" y="373" width="9" height="9" rx="2" fill="#60a5fa"/><text x="305" y="381" fill="#CBD5E1" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="10.2">Mechans <tspan fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="700">89</tspan></text>
+    <rect x="33" y="389" width="9" height="9" rx="2" fill="#a3e635"/><text x="47" y="397" fill="#CBD5E1" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="10.2">Spemin <tspan fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="700">101</tspan></text>
+    <rect x="162" y="389" width="9" height="9" rx="2" fill="#fb923c"/><text x="176" y="397" fill="#CBD5E1" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="10.2">Thrynn <tspan fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="700">100</tspan></text>
+    <rect x="291" y="389" width="9" height="9" rx="2" fill="#22d3ee"/><text x="305" y="397" fill="#CBD5E1" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="10.2">Veloxi <tspan fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="700">105</tspan></text>
+    <rect x="33" y="405" width="9" height="9" rx="2" fill="#e2e8f0"/><text x="47" y="413" fill="#CBD5E1" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="10.2">Captain <tspan fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="700">37</tspan></text>
+    <rect x="162" y="405" width="9" height="9" rx="2" fill="#e879f9"/><text x="176" y="413" fill="#CBD5E1" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="10.2">Minstrels <tspan fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="700">9</tspan></text>
+    <rect x="291" y="405" width="9" height="9" rx="2" fill="#fbbf24"/><text x="305" y="413" fill="#CBD5E1" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="10.2">Nomad <tspan fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="700">8</tspan></text>
+    <rect x="33" y="421" width="9" height="9" rx="2" fill="#a8a29e"/><text x="47" y="429" fill="#CBD5E1" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="10.2">Derelict <tspan fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="700">6</tspan></text>
+    <rect x="162" y="421" width="9" height="9" rx="2" fill="#0891b2"/><text x="176" y="429" fill="#CBD5E1" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="10.2">V. Drone <tspan fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="700">2</tspan></text>
+    <rect x="291" y="421" width="9" height="9" rx="2" fill="#4C1D95" stroke="#F87171" stroke-width="1.2"/><text x="305" y="429" fill="#CBD5E1" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="10.2">Synth 3 / Cue 1 <tspan fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="700">0</tspan></text>
+
+  <!-- Left Card Terminal Summary -->
+  <rect x="30" y="446" width="388" height="68" rx="8" fill="#060B16" stroke="#1B2E4B" stroke-width="1"/>
+  <text x="40" y="464" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">IDs 1..556 -&gt; <tspan fill="#34D399">aliens/{id}.mp3</tspan> (552 recorded on disk)</text>
+  <text x="40" y="483" fill="#C4B5FD" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">IDs 185, 186, 187 -&gt; Mysterion 900 / 400 Hz synth tones</text>
+  <text x="40" y="502" fill="#FCA5A5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">ID 513 -&gt; "[Communications Terminated]" UI cue (skipped)</text>
+
+  <!-- RIGHT CARD: FNV-1a CONTENT ADDRESSING -->
+  <rect x="442" y="112" width="420" height="414" rx="12" fill="url(#s1Card)" stroke="#78350F" stroke-width="1.5"/>
+  <text x="456" y="135" fill="#F8FAFC" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="13" font-weight="700">crew/&lt;hash&gt;.mp3 · Content Hashes</text>
+  <rect x="716" y="120" width="134" height="20" rx="10" fill="#3B1D06" stroke="#D97706" stroke-width="1"/>
+  <text x="783" y="134" text-anchor="middle" fill="#FCD34D" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" font-weight="700">972 · 107.67 MiB</text>
+  <line x1="454" y1="145" x2="850" y2="145" stroke="#1B2E4B" stroke-width="1"/>
+
+  <!-- Animated Byte-by-Byte FNV-1a Pipeline -->
+  <rect x="454" y="154" width="396" height="80" rx="8" fill="#060B16" stroke="#1E2F4D" stroke-width="1"/>
+  <rect x="464" y="164" width="110" height="44" rx="6" fill="#0C182C" stroke="#0284C7" stroke-width="1"/>
+  <text x="519" y="182" text-anchor="middle" fill="#7DD3FC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700">UTF-8 BYTES</text>
+  <text x="519" y="198" text-anchor="middle" fill="#CBD5E1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5">TextEncoder()</text>
+
+  <line x1="576" y1="186" x2="598" y2="186" stroke="#475569" stroke-width="1.6"/>
+  <polygon points="595,182 602,186 595,190" fill="#F59E0B"/>
+  <circle class="fnv-p1" cx="577" cy="186" r="3.5" fill="#7DD3FC"/>
+
+  <rect x="604" y="164" width="122" height="44" rx="6" fill="#2A1605" stroke="#D97706" stroke-width="1.2"/>
+  <text x="665" y="182" text-anchor="middle" fill="#FCD34D" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700">FNV-1a 32-BIT</text>
+  <text x="665" y="198" text-anchor="middle" fill="#FDE68A" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2">h ^= b; imul(prime)</text>
+
+  <line x1="728" y1="186" x2="750" y2="186" stroke="#78350F" stroke-width="1.6"/>
+  <polygon points="747,182 754,186 747,190" fill="#34D399"/>
+  <circle class="fnv-p2" cx="729" cy="186" r="3.5" fill="#FCD34D"/>
+
+  <rect x="756" y="164" width="84" height="44" rx="6" fill="#062E22" stroke="#10B981" stroke-width="1.2"/>
+  <text x="798" y="182" text-anchor="middle" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700">8-HEX MP3</text>
+  <text x="798" y="198" text-anchor="middle" fill="#D1FAE5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2">crew/{hash}</text>
+
+  <text x="652" y="224" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5">offset 0x811c9dc5 · prime 0x01000193 · unsigned &gt;&gt;&gt; 0 · padStart(8, '0')</text>
+
+  <!-- 5 Real Verified Banter Pairs -->
+  <g class="pair-row pr-1" transform="translate(454, 244)">
+      <rect width="396" height="33" rx="6" fill="#070E1B" stroke="#1B2E4B" stroke-width="1"/>
+      <rect x="6" y="6" width="66" height="21" rx="4" fill="#2A1805" stroke="#B45309" stroke-width="0.9"/>
+      <text x="39" y="20" text-anchor="middle" fill="#FCD34D" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700">0e272e2b</text>
+      <text x="80" y="14" fill="#E2E8F0" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="9.6">Pre-flight checklist item 417: ensure all emergency</text>
+      <text x="80" y="26" fill="#CBD5E1" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="9.6">snack rations are secured.</text>
+      <text x="388" y="20" text-anchor="end" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700">ON DISK</text>
+    </g>
+    <g class="pair-row pr-2" transform="translate(454, 281)">
+      <rect width="396" height="33" rx="6" fill="#070E1B" stroke="#1B2E4B" stroke-width="1"/>
+      <rect x="6" y="6" width="66" height="21" rx="4" fill="#2A1805" stroke="#B45309" stroke-width="0.9"/>
+      <text x="39" y="20" text-anchor="middle" fill="#FCD34D" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700">4e4096bf</text>
+      <text x="80" y="14" fill="#E2E8F0" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="9.6">Operations charter loaded into memory. Statistical</text>
+      <text x="80" y="26" fill="#CBD5E1" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="9.6">probability of mission success: 41.3%.</text>
+      <text x="388" y="20" text-anchor="end" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700">ON DISK</text>
+    </g>
+    <g class="pair-row pr-3" transform="translate(454, 318)">
+      <rect width="396" height="33" rx="6" fill="#070E1B" stroke="#1B2E4B" stroke-width="1"/>
+      <rect x="6" y="6" width="66" height="21" rx="4" fill="#2A1805" stroke="#B45309" stroke-width="0.9"/>
+      <text x="39" y="20" text-anchor="middle" fill="#FCD34D" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700">b59ec1c5</text>
+      <text x="80" y="14" fill="#E2E8F0" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="9.6">Behold, crew! We shall descend upon this uncharted</text>
+      <text x="80" y="26" fill="#CBD5E1" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="9.6">world like thunderous gods of exploration!</text>
+      <text x="388" y="20" text-anchor="end" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700">ON DISK</text>
+    </g>
+    <g class="pair-row pr-4" transform="translate(454, 355)">
+      <rect width="396" height="33" rx="6" fill="#070E1B" stroke="#1B2E4B" stroke-width="1"/>
+      <rect x="6" y="6" width="66" height="21" rx="4" fill="#2A1805" stroke="#B45309" stroke-width="0.9"/>
+      <text x="39" y="20" text-anchor="middle" fill="#FCD34D" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700">b6d93657</text>
+      <text x="80" y="14" fill="#E2E8F0" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="9.6">If we follow Interstel Regulation 804 subsection C,</text>
+      <text x="80" y="26" fill="#CBD5E1" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="9.6">nothing can possibly go wrong!</text>
+      <text x="388" y="20" text-anchor="end" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700">ON DISK</text>
+    </g>
+    <g class="pair-row pr-5" transform="translate(454, 392)">
+      <rect width="396" height="33" rx="6" fill="#070E1B" stroke="#1B2E4B" stroke-width="1"/>
+      <rect x="6" y="6" width="66" height="21" rx="4" fill="#2A1805" stroke="#B45309" stroke-width="0.9"/>
+      <text x="39" y="20" text-anchor="middle" fill="#FCD34D" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700">5d43f630</text>
+      <text x="80" y="14" fill="#E2E8F0" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="9.6">Leaving orbit. Fuel cost of departure: 1.2 m³.</text>
+      <text x="80" y="26" fill="#CBD5E1" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="9.6">Expected profit margin: satisfactory.</text>
+      <text x="388" y="20" text-anchor="end" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700">ON DISK</text>
+    </g>
+
+  <!-- Right Card Bottom Notes -->
+  <rect x="454" y="434" width="396" height="80" rx="8" fill="#060B16" stroke="#1B2E4B" stroke-width="1"/>
+  <text x="465" y="453" fill="#CBD5E1" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="9.8"><tspan fill="#FCD34D" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="700">85 UTF-8 bytes</tspan> for 84 chars on row 5 (<tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#7DD3FC">m³ = 0xC2 0xB3</tspan>); UTF-16 mis-hashes.</text>
+  <text x="465" y="473" fill="#CBD5E1" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="9.8"><tspan fill="#F8FAFC" font-weight="700">980 banter.ts lines:</tspan> 972 match <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#FCD34D">crew/*.mp3</tspan>; 8 ship nicknames stay text.</text>
+  <text x="465" y="493" fill="#CBD5E1" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="9.8"><tspan fill="#34D399" font-weight="700">Desync-proof edits:</tspan> changing words changes the hash; old audio never misplays.</text>
+
+  <!-- Footer -->
+  <text x="18" y="545" fill="#7C8AA5" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="10.5">Verified from disk: all 556 commData.ts IDs, all 972 crew hashes, and all 1,524 MP3 frame headers.</text>
+  <text x="862" y="545" text-anchor="end" fill="#7C8AA5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2">Sources: voice.ts · banter.ts · src/commData.ts</text>
+</svg>

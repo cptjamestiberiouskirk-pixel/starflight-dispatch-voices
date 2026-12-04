@@ -1,21 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 300" width="880" height="300" role="img" aria-labelledby="pipeline-title pipeline-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 304" width="880" height="304" role="img" aria-labelledby="pipeline-title pipeline-desc">
   <title id="pipeline-title">Starflight Dispatch Voice Resolution Pipeline</title>
   <desc id="pipeline-desc">Animated priority pipeline showing how 552 alien comm MP3s load first by numeric ID while 972 crew banter MP3s load by 32-bit FNV-1a UTF-8 hex hash when the comm channel is quiet.</desc>
   <defs>
     <linearGradient id="panelBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0B1120"/>
-      <stop offset="100%" stop-color="#0F172A"/>
+      <stop offset="0%" stop-color="#080F1D"/>
+      <stop offset="55%" stop-color="#0C172B"/>
+      <stop offset="100%" stop-color="#101E38"/>
     </linearGradient>
     <linearGradient id="cardBg" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#131E33"/>
-      <stop offset="100%" stop-color="#0D1526"/>
+      <stop offset="0%" stop-color="#13213A"/>
+      <stop offset="100%" stop-color="#0B1324"/>
     </linearGradient>
+    <pattern id="bpGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#182844" stroke-width="0.7" opacity="0.55"/>
+    </pattern>
   </defs>
 
   <style>
-    /* 8-second priority cycle:
-       0% - 50%: Alien Comm channel active (cyan packet flows, cyan bars animate, banter yields)
-       50% - 100%: Comm channel quiet, Crew Banter channel plays (amber packet flows, amber bars animate) */
     @keyframes pktComm1 {
       0% { transform: translateX(0px); opacity: 0; }
       5% { opacity: 1; }
@@ -30,25 +31,24 @@
     }
     @keyframes waveCommA {
       0%, 24% { transform: scaleY(0.35); opacity: 0.45; }
-      30% { transform: scaleY(1.05); opacity: 1; }
+      30% { transform: scaleY(1.08); opacity: 1; }
       36% { transform: scaleY(0.5); opacity: 0.9; }
-      42% { transform: scaleY(0.95); opacity: 1; }
+      42% { transform: scaleY(0.98); opacity: 1; }
       50%, 100% { transform: scaleY(0.35); opacity: 0.45; }
     }
     @keyframes waveCommB {
       0%, 24% { transform: scaleY(0.3); opacity: 0.45; }
-      28% { transform: scaleY(0.65); opacity: 0.9; }
-      34% { transform: scaleY(1.1); opacity: 1; }
+      28% { transform: scaleY(0.7); opacity: 0.9; }
+      34% { transform: scaleY(1.12); opacity: 1; }
       40% { transform: scaleY(0.45); opacity: 0.85; }
-      46% { transform: scaleY(0.9); opacity: 1; }
+      46% { transform: scaleY(0.92); opacity: 1; }
       50%, 100% { transform: scaleY(0.3); opacity: 0.45; }
     }
     @keyframes commCardGlow {
       0%, 48% { opacity: 1; }
-      52%, 98% { opacity: 0.62; }
+      52%, 98% { opacity: 0.65; }
       100% { opacity: 1; }
     }
-
     @keyframes pktCrew1 {
       0%, 50% { transform: translateX(0px); opacity: 0; }
       55% { opacity: 1; }
@@ -63,23 +63,27 @@
     }
     @keyframes waveCrewA {
       0%, 74% { transform: scaleY(0.32); opacity: 0.4; }
-      80% { transform: scaleY(1.05); opacity: 1; }
+      80% { transform: scaleY(1.08); opacity: 1; }
       86% { transform: scaleY(0.48); opacity: 0.9; }
-      92% { transform: scaleY(0.95); opacity: 1; }
+      92% { transform: scaleY(0.96); opacity: 1; }
       98%, 100% { transform: scaleY(0.32); opacity: 0.4; }
     }
     @keyframes waveCrewB {
       0%, 74% { transform: scaleY(0.28); opacity: 0.4; }
-      78% { transform: scaleY(0.7); opacity: 0.9; }
-      84% { transform: scaleY(1.08); opacity: 1; }
+      78% { transform: scaleY(0.72); opacity: 0.9; }
+      84% { transform: scaleY(1.1); opacity: 1; }
       90% { transform: scaleY(0.45); opacity: 0.85; }
-      95% { transform: scaleY(0.88); opacity: 1; }
+      95% { transform: scaleY(0.9); opacity: 1; }
       98%, 100% { transform: scaleY(0.28); opacity: 0.4; }
     }
     @keyframes crewCardGlow {
-      0%, 48% { opacity: 0.62; }
+      0%, 48% { opacity: 0.65; }
       52%, 98% { opacity: 1; }
-      100% { opacity: 0.62; }
+      100% { opacity: 0.65; }
+    }
+    @keyframes statusDot {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
     }
 
     .ch-comm { animation: commCardGlow 8s ease-in-out infinite; }
@@ -88,105 +92,95 @@
     .p-c2 { animation: pktComm2 8s linear infinite; }
     .p-b1 { animation: pktCrew1 8s linear infinite; }
     .p-b2 { animation: pktCrew2 8s linear infinite; }
-    .wc-a { transform-origin: 800px 107px; animation: waveCommA 8s ease-in-out infinite; }
-    .wc-b { transform-origin: 808px 107px; animation: waveCommB 8s ease-in-out infinite; }
-    .wb-a { transform-origin: 800px 207px; animation: waveCrewA 8s ease-in-out infinite; }
-    .wb-b { transform-origin: 808px 207px; animation: waveCrewB 8s ease-in-out infinite; }
+    .wc-a { transform-origin: 800px 109px; animation: waveCommA 8s ease-in-out infinite; }
+    .wc-b { transform-origin: 808px 109px; animation: waveCommB 8s ease-in-out infinite; }
+    .wb-a { transform-origin: 800px 211px; animation: waveCrewA 8s ease-in-out infinite; }
+    .wb-b { transform-origin: 808px 211px; animation: waveCrewB 8s ease-in-out infinite; }
+    .live-dot { animation: statusDot 2.4s ease-in-out infinite; }
 
     @media (prefers-reduced-motion: reduce) {
-      .ch-comm, .ch-crew, .p-c1, .p-c2, .p-b1, .p-b2, .wc-a, .wc-b, .wb-a, .wb-b {
+      .ch-comm, .ch-crew, .p-c1, .p-c2, .p-b1, .p-b2, .wc-a, .wc-b, .wb-a, .wb-b, .live-dot {
         animation: none !important;
       }
       .p-c1, .p-c2, .p-b1, .p-b2 { opacity: 0 !important; }
     }
   </style>
 
-  <!-- Outer Frame -->
-  <rect x="2" y="2" width="876" height="296" rx="14" fill="url(#panelBg)" stroke="#1E293B" stroke-width="2"/>
+  <!-- Outer Blueprint Frame -->
+  <rect x="2" y="2" width="876" height="300" rx="14" fill="url(#panelBg)" stroke="#24385B" stroke-width="2"/>
+  <rect x="4" y="46" width="872" height="254" rx="12" fill="url(#bpGrid)"/>
 
   <!-- Top Telemetry Header -->
-  <rect x="2" y="2" width="876" height="44" rx="14" fill="#090E1A"/>
-  <line x1="2" y1="46" x2="878" y2="46" stroke="#1E293B" stroke-width="1.5"/>
-  <circle cx="24" cy="24" r="5" fill="#22D3EE"/>
-  <circle cx="42" cy="24" r="5" fill="#F59E0B"/>
-  <circle cx="60" cy="24" r="5" fill="#34D399"/>
-  <text x="82" y="29" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" letter-spacing="1.2">STARFLIGHT DISPATCH // VOICE RECORDINGS PIPELINE</text>
-  <text x="856" y="29" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">1,524 MP3 FILES · 194.23 MiB</text>
+  <rect x="3" y="3" width="874" height="42" rx="13" fill="#070D19"/>
+  <line x1="3" y1="45" x2="877" y2="45" stroke="#1E2F4D" stroke-width="1.5"/>
+  <circle class="live-dot" cx="24" cy="24" r="4.5" fill="#22D3EE"/>
+  <circle cx="40" cy="24" r="4.5" fill="#F59E0B"/>
+  <circle cx="56" cy="24" r="4.5" fill="#34D399"/>
+  <text x="76" y="28" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" letter-spacing="1.1">ON-DEMAND VOICE DISPATCH // ZERO-MANIFEST STREAMING PIPELINE</text>
+  <rect x="652" y="13" width="208" height="22" rx="11" fill="#0F223D" stroke="#0284C7" stroke-width="1"/>
+  <text x="756" y="28" text-anchor="middle" fill="#7DD3FC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.8" font-weight="700">1,524 MP3s · 194.23 MiB</text>
 
-  <!-- ==================== CHANNEL 1: ALIEN & CAPTAIN COMMS ==================== -->
+  <!-- CHANNEL 1: ALIEN & CAPTAIN COMMS -->
   <g class="ch-comm">
-    <rect x="24" y="64" width="832" height="86" rx="10" fill="url(#cardBg)" stroke="#1E3A5F" stroke-width="1.5"/>
-    <rect x="24" y="64" width="6" height="86" rx="3" fill="#22D3EE"/>
+    <rect x="24" y="64" width="832" height="88" rx="10" fill="url(#cardBg)" stroke="#0284C7" stroke-width="1.5"/>
+    <rect x="24" y="64" width="6" height="88" rx="3" fill="#22D3EE"/>
 
-    <!-- Step 1A -->
-    <rect x="48" y="79" width="210" height="56" rx="8" fill="#0B1324" stroke="#0891B2" stroke-width="1.2"/>
-    <text x="62" y="101" fill="#67E8F9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700">1. COMM TABLE ENTRY</text>
-    <text x="62" y="121" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">lineId: 1 .. 556</text>
+    <rect x="48" y="80" width="210" height="56" rx="8" fill="#081120" stroke="#0891B2" stroke-width="1.2"/>
+    <text x="62" y="102" fill="#67E8F9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700">1. COMM TABLE ENTRY</text>
+    <text x="62" y="122" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">lineId: 1 .. 556</text>
 
-    <!-- Arrow 1A + Packet -->
-    <line x1="264" y1="107" x2="300" y2="107" stroke="#164E63" stroke-width="2"/>
-    <polygon points="300,102 310,107 300,112" fill="#22D3EE"/>
-    <circle class="p-c1" cx="264" cy="107" r="4" fill="#67E8F9"/>
+    <line x1="264" y1="108" x2="300" y2="108" stroke="#164E63" stroke-width="2"/>
+    <polygon points="300,103 310,108 300,113" fill="#22D3EE"/>
+    <circle class="p-c1" cx="264" cy="108" r="4" fill="#67E8F9"/>
 
-    <!-- Step 2A -->
-    <rect x="316" y="79" width="224" height="56" rx="8" fill="#0B1324" stroke="#1E293B" stroke-width="1.2"/>
-    <text x="330" y="101" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700">2. SEQUENTIAL COMM QUEUE</text>
-    <text x="330" y="121" fill="#CBD5E1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">Priority play · Max 3 queued</text>
+    <rect x="316" y="80" width="224" height="56" rx="8" fill="#081120" stroke="#1E3A5F" stroke-width="1.2"/>
+    <text x="330" y="102" fill="#93C5FD" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700">2. PRIORITY COMM QUEUE</text>
+    <text x="330" y="122" fill="#CBD5E1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">Preempts crew · Max 3 queued</text>
 
-    <!-- Arrow 2A + Packet -->
-    <line x1="546" y1="107" x2="582" y2="107" stroke="#164E63" stroke-width="2"/>
-    <polygon points="582,102 592,107 582,112" fill="#22D3EE"/>
-    <circle class="p-c2" cx="546" cy="107" r="4" fill="#67E8F9"/>
+    <line x1="546" y1="108" x2="582" y2="108" stroke="#164E63" stroke-width="2"/>
+    <polygon points="582,103 592,108 582,113" fill="#22D3EE"/>
+    <circle class="p-c2" cx="546" cy="108" r="4" fill="#67E8F9"/>
 
-    <!-- Step 3A -->
-    <rect x="598" y="79" width="238" height="56" rx="8" fill="#082F49" stroke="#22D3EE" stroke-width="1.4"/>
-    <text x="612" y="101" fill="#67E8F9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700">3. LOAD BY ID (552)</text>
-    <text x="612" y="121" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700">/aliens/{id}.mp3</text>
-    <!-- Mini Waveform -->
-    <rect class="wc-a" x="794" y="96" width="3" height="22" rx="1.5" fill="#67E8F9"/>
-    <rect class="wc-b" x="801" y="89" width="3" height="36" rx="1.5" fill="#22D3EE"/>
-    <rect class="wc-a" x="808" y="94" width="3" height="26" rx="1.5" fill="#67E8F9"/>
-    <rect class="wc-b" x="815" y="100" width="3" height="14" rx="1.5" fill="#22D3EE"/>
+    <rect x="598" y="80" width="238" height="56" rx="8" fill="#082F49" stroke="#22D3EE" stroke-width="1.4"/>
+    <text x="612" y="102" fill="#67E8F9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700">3. STREAM BY ID (552)</text>
+    <text x="612" y="122" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700">/aliens/{id}.mp3</text>
+    <rect class="wc-a" x="794" y="98" width="3" height="22" rx="1.5" fill="#67E8F9"/>
+    <rect class="wc-b" x="801" y="91" width="3" height="36" rx="1.5" fill="#22D3EE"/>
+    <rect class="wc-a" x="808" y="96" width="3" height="26" rx="1.5" fill="#67E8F9"/>
+    <rect class="wc-b" x="815" y="102" width="3" height="14" rx="1.5" fill="#22D3EE"/>
   </g>
 
-  <!-- ==================== CHANNEL 2: BRIDGE CREW BANTER ==================== -->
+  <!-- CHANNEL 2: BRIDGE CREW BANTER -->
   <g class="ch-crew">
-    <rect x="24" y="164" width="832" height="86" rx="10" fill="url(#cardBg)" stroke="#45270E" stroke-width="1.5"/>
-    <rect x="24" y="164" width="6" height="86" rx="3" fill="#F59E0B"/>
+    <rect x="24" y="166" width="832" height="88" rx="10" fill="url(#cardBg)" stroke="#B45309" stroke-width="1.5"/>
+    <rect x="24" y="166" width="6" height="88" rx="3" fill="#F59E0B"/>
 
-    <!-- Step 1B -->
-    <rect x="48" y="179" width="210" height="56" rx="8" fill="#0B1324" stroke="#B45309" stroke-width="1.2"/>
-    <text x="62" y="201" fill="#FCD34D" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700">1. BRIDGE BANTER LINE</text>
-    <text x="62" y="221" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">Exact UTF-8 bytes</text>
+    <rect x="48" y="182" width="210" height="56" rx="8" fill="#081120" stroke="#B45309" stroke-width="1.2"/>
+    <text x="62" y="204" fill="#FCD34D" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700">1. BRIDGE BANTER LINE</text>
+    <text x="62" y="224" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">Exact UTF-8 bytes</text>
 
-    <!-- Arrow 1B + Packet -->
-    <line x1="264" y1="207" x2="300" y2="207" stroke="#78350F" stroke-width="2"/>
-    <polygon points="300,202 310,207 300,212" fill="#F59E0B"/>
-    <circle class="p-b1" cx="264" cy="207" r="4" fill="#FCD34D"/>
+    <line x1="264" y1="210" x2="300" y2="210" stroke="#78350F" stroke-width="2"/>
+    <polygon points="300,205 310,210 300,215" fill="#F59E0B"/>
+    <circle class="p-b1" cx="264" cy="210" r="4" fill="#FCD34D"/>
 
-    <!-- Step 2B -->
-    <rect x="316" y="179" width="224" height="56" rx="8" fill="#0B1324" stroke="#B45309" stroke-width="1.2"/>
-    <text x="330" y="201" fill="#FCD34D" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700">2. FNV-1a 32-BIT HASH</text>
-    <text x="330" y="221" fill="#CBD5E1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">0x811c9dc5 x 0x01000193</text>
+    <rect x="316" y="182" width="224" height="56" rx="8" fill="#081120" stroke="#B45309" stroke-width="1.2"/>
+    <text x="330" y="204" fill="#FCD34D" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700">2. FNV-1a 32-BIT HASH</text>
+    <text x="330" y="224" fill="#CBD5E1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">0x811c9dc5 x 0x01000193</text>
 
-    <!-- Arrow 2B + Packet -->
-    <line x1="546" y1="207" x2="582" y2="207" stroke="#78350F" stroke-width="2"/>
-    <polygon points="582,202 592,207 582,197" opacity="0"/>
-    <polygon points="582,202 592,207 582,212" fill="#F59E0B"/>
-    <circle class="p-b2" cx="546" cy="207" r="4" fill="#FCD34D"/>
+    <line x1="546" y1="210" x2="582" y2="210" stroke="#78350F" stroke-width="2"/>
+    <polygon points="582,205 592,210 582,215" fill="#F59E0B"/>
+    <circle class="p-b2" cx="546" cy="210" r="4" fill="#FCD34D"/>
 
-    <!-- Step 3B -->
-    <rect x="598" y="179" width="238" height="56" rx="8" fill="#3B1D06" stroke="#F59E0B" stroke-width="1.4"/>
-    <text x="612" y="201" fill="#FCD34D" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700">3. LOAD BY HASH (972)</text>
-    <text x="612" y="221" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700">/crew/{8-hex}.mp3</text>
-    <!-- Mini Waveform -->
-    <rect class="wb-a" x="794" y="198" width="3" height="18" rx="1.5" fill="#FCD34D"/>
-    <rect class="wb-b" x="801" y="190" width="3" height="34" rx="1.5" fill="#F59E0B"/>
-    <rect class="wb-a" x="808" y="194" width="3" height="26" rx="1.5" fill="#FCD34D"/>
-    <rect class="wb-b" x="815" y="201" width="3" height="12" rx="1.5" fill="#F59E0B"/>
+    <rect x="598" y="182" width="238" height="56" rx="8" fill="#3B1D06" stroke="#F59E0B" stroke-width="1.4"/>
+    <text x="612" y="204" fill="#FCD34D" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700">3. STREAM BY HASH (972)</text>
+    <text x="612" y="224" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700">/crew/{8-hex}.mp3</text>
+    <rect class="wb-a" x="794" y="200" width="3" height="18" rx="1.5" fill="#FCD34D"/>
+    <rect class="wb-b" x="801" y="192" width="3" height="34" rx="1.5" fill="#F59E0B"/>
+    <rect class="wb-a" x="808" y="196" width="3" height="26" rx="1.5" fill="#FCD34D"/>
+    <rect class="wb-b" x="815" y="203" width="3" height="12" rx="1.5" fill="#F59E0B"/>
   </g>
 
   <!-- Bottom Codec / Cache Strip -->
-  <text x="24" y="278" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">CODEC: MP3 Mono · 44.1 kHz · 128 kbps CBR</text>
-  <text x="856" y="278" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5">CLIENT: Web Audio API decodeAudioData · 40+40 Buffer LRU · Banter Yields to Comms</text>
+  <text x="24" y="282" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2">CODEC: MPEG-1 Layer III · 44.1 kHz Mono · 128 kbps CBR</text>
+  <text x="856" y="282" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2">WEB AUDIO: decodeAudioData · 40+40 Buffer LRU · Offline Subtitle Fallback</text>
 </svg>

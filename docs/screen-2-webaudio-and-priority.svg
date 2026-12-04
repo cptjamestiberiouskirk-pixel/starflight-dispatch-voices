@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 560" width="880" height="560" role="img" aria-labelledby="s2-title s2-desc">
+  <title id="s2-title">Screen 2: Web Audio Streaming, Dual 40-Entry LRU Caches and Encounter Priority</title>
+  <desc id="s2-desc">Animated six-step playVoiceLine pipeline, ordered 3-slot comm FIFO queue with oldest-drop overflow, banter yield gate, dual 40-entry AudioBuffer LRU caches, and single-warn offline fallback.</desc>
+  <defs>
+    <linearGradient id="s2Bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080F1D"/>
+      <stop offset="55%" stop-color="#0B1528"/>
+      <stop offset="100%" stop-color="#101E38"/>
+    </linearGradient>
+    <linearGradient id="s2Card" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#111E36"/>
+      <stop offset="100%" stop-color="#0A1222"/>
+    </linearGradient>
+    <pattern id="s2Grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#182844" stroke-width="0.7" opacity="0.5"/>
+    </pattern>
+  </defs>
+
+  <style>
+    @keyframes stepPulse1 { 0%, 14% { opacity: 1; } 18%, 98% { opacity: 0.72; } 100% { opacity: 1; } }
+    @keyframes stepPulse2 { 0%, 14% { opacity: 0.72; } 18%, 31% { opacity: 1; } 35%, 100% { opacity: 0.72; } }
+    @keyframes stepPulse3 { 0%, 31% { opacity: 0.72; } 35%, 48% { opacity: 1; } 52%, 100% { opacity: 0.72; } }
+    @keyframes stepPulse4 { 0%, 48% { opacity: 0.72; } 52%, 65% { opacity: 1; } 69%, 100% { opacity: 0.72; } }
+    @keyframes stepPulse5 { 0%, 65% { opacity: 0.72; } 69%, 82% { opacity: 1; } 86%, 100% { opacity: 0.72; } }
+    @keyframes stepPulse6 { 0%, 82% { opacity: 0.72; } 86%, 98% { opacity: 1; } 100% { opacity: 0.72; } }
+
+    @keyframes queueDrop {
+      0%, 45% { opacity: 0.95; }
+      60%, 85% { opacity: 0.35; }
+      100% { opacity: 0.95; }
+    }
+    @keyframes queueArrive {
+      0%, 35% { opacity: 0.55; }
+      50%, 90% { opacity: 1; }
+      100% { opacity: 0.55; }
+    }
+    @keyframes eqPlayA { 0%, 100% { transform: scaleY(0.45); } 50% { transform: scaleY(1.15); } }
+    @keyframes eqPlayB { 0%, 100% { transform: scaleY(1.1); } 50% { transform: scaleY(0.4); } }
+    @keyframes lruHitFlash { 0%, 70%, 100% { opacity: 0.75; } 85% { opacity: 1; } }
+    @keyframes lruEvictFade { 0%, 70%, 100% { opacity: 0.45; } 85% { opacity: 0.15; } }
+
+    .st-r1 { animation: stepPulse1 9s ease-in-out infinite; }
+    .st-r2 { animation: stepPulse2 9s ease-in-out infinite; }
+    .st-r3 { animation: stepPulse3 9s ease-in-out infinite; }
+    .st-r4 { animation: stepPulse4 9s ease-in-out infinite; }
+    .st-r5 { animation: stepPulse5 9s ease-in-out infinite; }
+    .st-r6 { animation: stepPulse6 9s ease-in-out infinite; }
+    .q-drop { animation: queueDrop 5s ease-in-out infinite; }
+    .q-new { animation: queueArrive 5s ease-in-out infinite; }
+    .eq-a { transform-origin: 525px 118px; animation: eqPlayA 1.2s ease-in-out infinite; }
+    .eq-b { transform-origin: 531px 118px; animation: eqPlayB 1.2s ease-in-out infinite; }
+    .lru-hit { animation: lruHitFlash 3.2s ease-in-out infinite; }
+    .lru-evict { animation: lruEvictFade 3.2s ease-in-out infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .st-r1, .st-r2, .st-r3, .st-r4, .st-r5, .st-r6,
+      .q-drop, .q-new, .eq-a, .eq-b, .lru-hit, .lru-evict {
+        animation: none !important;
+      }
+    }
+  </style>
+
+  <!-- Outer Frame -->
+  <rect x="2" y="2" width="876" height="556" rx="14" fill="url(#s2Bg)" stroke="#24385B" stroke-width="2"/>
+  <rect x="4" y="44" width="872" height="512" rx="12" fill="url(#s2Grid)"/>
+
+  <!-- Top Telemetry Bar -->
+  <rect x="3" y="3" width="874" height="40" rx="13" fill="#070D19"/>
+  <line x1="3" y1="43" x2="877" y2="43" stroke="#1E2F4D" stroke-width="1.5"/>
+  <rect x="18" y="12" width="46" height="22" rx="11" fill="#0C2A44" stroke="#0284C7" stroke-width="1"/>
+  <text x="41" y="27" text-anchor="middle" fill="#67E8F9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700">2 / 2</text>
+  <text x="76" y="27" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.2" font-weight="700" letter-spacing="0.8">WEB AUDIO STREAMING // DUAL 40-LRU CACHES &amp; ENCOUNTER PRIORITY</text>
+  <text x="860" y="27" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">voice.ts ENGINE</text>
+
+  <!-- LEFT CARD: 6-STEP PIPELINE -->
+  <rect x="18" y="54" width="426" height="472" rx="12" fill="url(#s2Card)" stroke="#0284C7" stroke-width="1.5"/>
+  <text x="32" y="77" fill="#F8FAFC" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="13.5" font-weight="700">playVoiceLine(lineId, garble, race)</text>
+  <rect x="312" y="62" width="118" height="20" rx="10" fill="#082F49" stroke="#0284C7" stroke-width="1"/>
+  <text x="371" y="76" text-anchor="middle" fill="#67E8F9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" font-weight="700">6-STEP DISPATCH</text>
+  <line x1="30" y1="88" x2="432" y2="88" stroke="#1B2E4B" stroke-width="1"/>
+
+  <g class="st-row st-r1" transform="translate(32, 96)">
+      <rect width="398" height="43" rx="7" fill="#070E1B" stroke="#1E2F4D" stroke-width="1"/>
+      <rect width="5" height="43" rx="2.5" fill="#F87171"/>
+      <text x="15" y="18" fill="#F8FAFC" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="11.5" font-weight="700">1. Preempt Banter</text>
+      <text x="15" y="34" fill="#CBD5E1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">stopCrewVoice() halts any active crew clip immediately</text>
+    </g>
+  <g class="st-row st-r2" transform="translate(32, 145)">
+      <rect width="398" height="43" rx="7" fill="#070E1B" stroke="#1E2F4D" stroke-width="1"/>
+      <rect width="5" height="43" rx="2.5" fill="#F59E0B"/>
+      <text x="15" y="18" fill="#F8FAFC" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="11.5" font-weight="700">2. Busy Queue Check</text>
+      <text x="15" y="34" fill="#CBD5E1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Comm active? Join FIFO queue (max 3 waiting, drop oldest)</text>
+    </g>
+  <g class="st-row st-r3" transform="translate(32, 194)">
+      <rect width="398" height="43" rx="7" fill="#070E1B" stroke="#1E2F4D" stroke-width="1"/>
+      <rect width="5" height="43" rx="2.5" fill="#94A3B8"/>
+      <text x="15" y="18" fill="#F8FAFC" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="11.5" font-weight="700">3. Skip Guards</text>
+      <text x="15" y="34" fill="#CBD5E1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Skip UI cue 513 and IDs marked failed in this session</text>
+    </g>
+  <g class="st-row st-r4" transform="translate(32, 243)">
+      <rect width="398" height="43" rx="7" fill="#070E1B" stroke="#1E2F4D" stroke-width="1"/>
+      <rect width="5" height="43" rx="2.5" fill="#A78BFA"/>
+      <text x="15" y="18" fill="#F8FAFC" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="11.5" font-weight="700">4. Mysterion Synth</text>
+      <text x="15" y="34" fill="#CBD5E1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Race 4 / IDs 185..187 play 60 ms tones (1=900 Hz, 0=400 Hz)</text>
+    </g>
+  <g class="st-row st-r5" transform="translate(32, 292)">
+      <rect width="398" height="43" rx="7" fill="#070E1B" stroke="#1E2F4D" stroke-width="1"/>
+      <rect width="5" height="43" rx="2.5" fill="#22D3EE"/>
+      <text x="15" y="18" fill="#F8FAFC" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="11.5" font-weight="700">5. LRU or Fetch</text>
+      <text x="15" y="34" fill="#CBD5E1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">aliens LRU hit, or CORS fetch(omit) + decodeAudioData</text>
+    </g>
+  <g class="st-row st-r6" transform="translate(32, 341)">
+      <rect width="398" height="43" rx="7" fill="#070E1B" stroke="#1E2F4D" stroke-width="1"/>
+      <rect width="5" height="43" rx="2.5" fill="#10B981"/>
+      <text x="15" y="18" fill="#F8FAFC" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="11.5" font-weight="700">6. Filter &amp; Play</text>
+      <text x="15" y="34" fill="#CBD5E1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Species BiquadFilter + garble static; onended -&gt; next</text>
+    </g>
+
+  <!-- Console Sample & Species Presets -->
+  <rect x="32" y="394" width="398" height="118" rx="8" fill="#060B16" stroke="#1B2E4B" stroke-width="1"/>
+  <text x="42" y="413" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8">[voice] line 1 playing 1.0s garbled 0% fx elowan</text>
+  <text x="42" y="429" fill="#FBBF24" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8">[voice] line 513 queued (1 waiting) · line 2 queued (2 waiting)</text>
+  <text x="42" y="445" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8">[voice] line 2 playing 1.0s garbled 0% fx elowan</text>
+  <line x1="42" y1="455" x2="420" y2="455" stroke="#16243D" stroke-width="1"/>
+  <text x="42" y="473" fill="#93C5FD" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.6">Presets: elowan gazurtoid mechans nomad spemin</text>
+  <text x="42" y="489" fill="#93C5FD" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.6">         thrynn veloxi minstrels noah (captain: dry)</text>
+  <text x="42" y="505" fill="#94A3B8" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="10">Weak links narrow band-pass + add static; &gt;50% garble leaves static only.</text>
+
+  <!-- RIGHT CARD 1: ORDERED COMM FIFO QUEUE -->
+  <rect x="456" y="54" width="406" height="130" rx="12" fill="url(#s2Card)" stroke="#D97706" stroke-width="1.5"/>
+  <text x="470" y="76" fill="#F8FAFC" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="13" font-weight="700">Ordered Comm FIFO Queue</text>
+  <rect x="702" y="61" width="146" height="20" rx="10" fill="#3B1D06" stroke="#D97706" stroke-width="1"/>
+  <text x="775" y="75" text-anchor="middle" fill="#FCD34D" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.6" font-weight="700">1 PLAY + 3 WAITING</text>
+
+  <!-- Queue Slots -->
+  <rect x="470" y="90" width="72" height="46" rx="7" fill="#062E22" stroke="#10B981" stroke-width="1.4"/>
+  <text x="498" y="110" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700">ID 41</text>
+  <text x="498" y="126" text-anchor="middle" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9">playing</text>
+  <rect class="eq-a" x="524" y="109" width="2.5" height="16" rx="1" fill="#34D399"/>
+  <rect class="eq-b" x="529" y="106" width="2.5" height="22" rx="1" fill="#6EE7B7"/>
+
+  <text x="553" y="117" text-anchor="middle" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">&lt;-</text>
+
+  <g class="q-drop">
+    <rect x="565" y="90" width="66" height="46" rx="7" fill="#1F0910" stroke="#F87171" stroke-width="1.2" stroke-dasharray="3 2"/>
+    <text x="598" y="110" text-anchor="middle" fill="#FCA5A5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" text-decoration="line-through">ID 42</text>
+    <text x="598" y="126" text-anchor="middle" fill="#F87171" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9">dropped</text>
+  </g>
+
+  <rect x="638" y="90" width="66" height="46" rx="7" fill="#070E1B" stroke="#334155" stroke-width="1.2"/>
+  <text x="671" y="110" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">ID 43</text>
+  <text x="671" y="126" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9">wait 1</text>
+
+  <rect x="711" y="90" width="66" height="46" rx="7" fill="#070E1B" stroke="#334155" stroke-width="1.2"/>
+  <text x="744" y="110" text-anchor="middle" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5">ID 44</text>
+  <text x="744" y="126" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9">wait 2</text>
+
+  <g class="q-new">
+    <rect x="784" y="90" width="66" height="46" rx="7" fill="#2A1605" stroke="#F59E0B" stroke-width="1.4"/>
+    <text x="817" y="110" text-anchor="middle" fill="#FDE68A" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700">ID 45</text>
+    <text x="817" y="126" text-anchor="middle" fill="#FBBF24" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9">arrives</text>
+  </g>
+
+  <text x="470" y="156" fill="#CBD5E1" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="10.2">A 4th waiting line drops the oldest; <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#7DD3FC">stopAlienPlayback()</tspan> clears all on link end.</text>
+  <text x="470" y="172" fill="#94A3B8" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="10">Comm lines play sequentially and never cut each other short.</text>
+
+  <!-- RIGHT CARD 2: CREW BANTER GATE -->
+  <rect x="456" y="194" width="406" height="100" rx="12" fill="url(#s2Card)" stroke="#1E3A5F" stroke-width="1.5"/>
+  <text x="470" y="216" fill="#F8FAFC" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="13" font-weight="700">Crew Banter Yield Gate</text>
+  <rect x="722" y="201" width="126" height="20" rx="10" fill="#1E1B4B" stroke="#6366F1" stroke-width="1"/>
+  <text x="785" y="215" text-anchor="middle" fill="#C7D2FE" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.6" font-weight="700">NEVER QUEUES</text>
+
+  <rect x="470" y="228" width="378" height="54" rx="7" fill="#060B16" stroke="#1B2E4B" stroke-width="1"/>
+  <text x="480" y="247" fill="#CBD5E1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10"><tspan fill="#60A5FA">if</tspan> (isCommVoiceActive || commQueue.length &gt; 0) <tspan fill="#60A5FA">return</tspan>;</text>
+  <text x="480" y="266" fill="#CBD5E1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10"><tspan fill="#60A5FA">if</tspan> (!banterEnabled) <tspan fill="#60A5FA">return</tspan>; <tspan fill="#64748B">// stays subtitle text only</tspan></text>
+
+  <!-- RIGHT CARD 3: DUAL 40-ENTRY LRU CACHES -->
+  <rect x="456" y="304" width="406" height="106" rx="12" fill="url(#s2Card)" stroke="#1E3A5F" stroke-width="1.5"/>
+  <text x="470" y="326" fill="#F8FAFC" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="13" font-weight="700">Dual 40-Buffer LRU Caches</text>
+  <rect x="708" y="311" width="140" height="20" rx="10" fill="#0F223D" stroke="#334155" stroke-width="1"/>
+  <text x="778" y="325" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.6" font-weight="700">MAP INSERT ORDER</text>
+
+  <text x="470" y="353" fill="#22D3EE" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700">aliens</text>
+  <rect class="lru-evict" x="524.0" y="342" width="5.4" height="14" rx="1.5" fill="#22D3EE" opacity="0.35"/><rect x="531.2" y="342" width="5.4" height="14" rx="1.5" fill="#22D3EE" opacity="0.82"/><rect x="538.4" y="342" width="5.4" height="14" rx="1.5" fill="#22D3EE" opacity="0.82"/><rect x="545.6" y="342" width="5.4" height="14" rx="1.5" fill="#22D3EE" opacity="0.82"/><rect x="552.8" y="342" width="5.4" height="14" rx="1.5" fill="#22D3EE" opacity="0.82"/><rect x="560.0" y="342" width="5.4" height="14" rx="1.5" fill="#22D3EE" opacity="0.82"/><rect x="567.2" y="342" width="5.4" height="14" rx="1.5" fill="#22D3EE" opacity="0.82"/><rect x="574.4" y="342" width="5.4" height="14" rx="1.5" fill="#22D3EE" opacity="0.82"/><rect x="581.6" y="342" width="5.4" height="14" rx="1.5" fill="#22D3EE" opacity="0.82"/><rect x="588.8" y="342" width="5.4" height="14" rx="1.5" fill="#22D3EE" opacity="0.82"/><rect x="596.0" y="342" width="5.4" height="14" rx="1.5" fill="#22D3EE" opacity="0.82"/><rect x="603.2" y="342" width="5.4" height="14" rx="1.5" fill="#22D3EE" opacity="0.82"/><rect x="610.4" y="342" width="5.4" height="14" rx="1.5" fill="#22D3EE" opacity="0.82"/><rect x="617.6" y="342" width="5.4" height="14" rx="1.5" fill="#22D3EE" opacity="0.82"/><rect x="624.8" y="342" width="5.4" height="14" rx="1.5" fill="#22D3EE" opacity="0.82"/><rect x="632.0" y="342" width="5.4" height="14" rx="1.5" fill="#22D3EE" opacity="0.82"/><rect x="639.2" y="342" width="5.4" height="14" rx="1.5" fill="#22D3EE" opacity="0.82"/><rect x="646.4" y="342" width="5.4" height="14" rx="1.5" fill="#22D3EE" opacity="0.82"/><rect x="653.6" y="342" width="5.4" height="14" rx="1.5" fill="#22D3EE" opacity="0.82"/><rect x="660.8" y="342" width="5.4" height="14" rx="1.5" fill="#22D3EE" opacity="0.82"/><rect x="668.0" y="342" width="5.4" height="14" rx="1.5" fill="#22D3EE" opacity="0.82"/><rect x="675.2" y="342" width="5.4" height="14" rx="1.5" fill="#22D3EE" opacity="0.82"/><rect x="682.4" y="342" width="5.4" height="14" rx="1.5" fill="#22D3EE" opacity="0.82"/><rect x="689.6" y="342" width="5.4" height="14" rx="1.5" fill="#22D3EE" opacity="0.82"/><rect x="696.8" y="342" width="5.4" height="14" rx="1.5" fill="#22D3EE" opacity="0.82"/><rect x="704.0" y="342" width="5.4" height="14" rx="1.5" fill="#22D3EE" opacity="0.82"/><rect x="711.2" y="342" width="5.4" height="14" rx="1.5" fill="#22D3EE" opacity="0.82"/><rect x="718.4" y="342" width="5.4" height="14" rx="1.5" fill="#22D3EE" opacity="0.82"/><rect x="725.6" y="342" width="5.4" height="14" rx="1.5" fill="#22D3EE" opacity="0.82"/><rect x="732.8" y="342" width="5.4" height="14" rx="1.5" fill="#22D3EE" opacity="0.82"/><rect x="740.0" y="342" width="5.4" height="14" rx="1.5" fill="#22D3EE" opacity="0.82"/><rect x="747.2" y="342" width="5.4" height="14" rx="1.5" fill="#22D3EE" opacity="0.82"/><rect x="754.4" y="342" width="5.4" height="14" rx="1.5" fill="#22D3EE" opacity="0.82"/><rect x="761.6" y="342" width="5.4" height="14" rx="1.5" fill="#22D3EE" opacity="0.82"/><rect x="768.8" y="342" width="5.4" height="14" rx="1.5" fill="#22D3EE" opacity="0.82"/><rect x="776.0" y="342" width="5.4" height="14" rx="1.5" fill="#22D3EE" opacity="0.82"/><rect x="783.2" y="342" width="5.4" height="14" rx="1.5" fill="#22D3EE" opacity="0.82"/><rect x="790.4" y="342" width="5.4" height="14" rx="1.5" fill="#22D3EE" opacity="0.82"/><rect x="797.6" y="342" width="5.4" height="14" rx="1.5" fill="#22D3EE" opacity="0.82"/><rect class="lru-hit" x="804.8" y="342" width="5.4" height="14" rx="1.5" fill="#22D3EE" opacity="0.82"/>
+  <text x="848" y="353" text-anchor="end" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700">40</text>
+
+  <text x="470" y="377" fill="#F59E0B" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700">crew</text>
+  <rect class="lru-evict" x="524.0" y="366" width="5.4" height="14" rx="1.5" fill="#F59E0B" opacity="0.35"/><rect x="531.2" y="366" width="5.4" height="14" rx="1.5" fill="#F59E0B" opacity="0.82"/><rect x="538.4" y="366" width="5.4" height="14" rx="1.5" fill="#F59E0B" opacity="0.82"/><rect x="545.6" y="366" width="5.4" height="14" rx="1.5" fill="#F59E0B" opacity="0.82"/><rect x="552.8" y="366" width="5.4" height="14" rx="1.5" fill="#F59E0B" opacity="0.82"/><rect x="560.0" y="366" width="5.4" height="14" rx="1.5" fill="#F59E0B" opacity="0.82"/><rect x="567.2" y="366" width="5.4" height="14" rx="1.5" fill="#F59E0B" opacity="0.82"/><rect x="574.4" y="366" width="5.4" height="14" rx="1.5" fill="#F59E0B" opacity="0.82"/><rect x="581.6" y="366" width="5.4" height="14" rx="1.5" fill="#F59E0B" opacity="0.82"/><rect x="588.8" y="366" width="5.4" height="14" rx="1.5" fill="#F59E0B" opacity="0.82"/><rect x="596.0" y="366" width="5.4" height="14" rx="1.5" fill="#F59E0B" opacity="0.82"/><rect x="603.2" y="366" width="5.4" height="14" rx="1.5" fill="#F59E0B" opacity="0.82"/><rect x="610.4" y="366" width="5.4" height="14" rx="1.5" fill="#F59E0B" opacity="0.82"/><rect x="617.6" y="366" width="5.4" height="14" rx="1.5" fill="#F59E0B" opacity="0.82"/><rect x="624.8" y="366" width="5.4" height="14" rx="1.5" fill="#F59E0B" opacity="0.82"/><rect x="632.0" y="366" width="5.4" height="14" rx="1.5" fill="#F59E0B" opacity="0.82"/><rect x="639.2" y="366" width="5.4" height="14" rx="1.5" fill="#F59E0B" opacity="0.82"/><rect x="646.4" y="366" width="5.4" height="14" rx="1.5" fill="#F59E0B" opacity="0.82"/><rect x="653.6" y="366" width="5.4" height="14" rx="1.5" fill="#F59E0B" opacity="0.82"/><rect x="660.8" y="366" width="5.4" height="14" rx="1.5" fill="#F59E0B" opacity="0.82"/><rect x="668.0" y="366" width="5.4" height="14" rx="1.5" fill="#F59E0B" opacity="0.82"/><rect x="675.2" y="366" width="5.4" height="14" rx="1.5" fill="#F59E0B" opacity="0.82"/><rect x="682.4" y="366" width="5.4" height="14" rx="1.5" fill="#F59E0B" opacity="0.82"/><rect x="689.6" y="366" width="5.4" height="14" rx="1.5" fill="#F59E0B" opacity="0.82"/><rect x="696.8" y="366" width="5.4" height="14" rx="1.5" fill="#F59E0B" opacity="0.82"/><rect x="704.0" y="366" width="5.4" height="14" rx="1.5" fill="#F59E0B" opacity="0.82"/><rect x="711.2" y="366" width="5.4" height="14" rx="1.5" fill="#F59E0B" opacity="0.82"/><rect x="718.4" y="366" width="5.4" height="14" rx="1.5" fill="#F59E0B" opacity="0.82"/><rect x="725.6" y="366" width="5.4" height="14" rx="1.5" fill="#F59E0B" opacity="0.82"/><rect x="732.8" y="366" width="5.4" height="14" rx="1.5" fill="#F59E0B" opacity="0.82"/><rect x="740.0" y="366" width="5.4" height="14" rx="1.5" fill="#F59E0B" opacity="0.82"/><rect x="747.2" y="366" width="5.4" height="14" rx="1.5" fill="#F59E0B" opacity="0.82"/><rect x="754.4" y="366" width="5.4" height="14" rx="1.5" fill="#F59E0B" opacity="0.82"/><rect x="761.6" y="366" width="5.4" height="14" rx="1.5" fill="#F59E0B" opacity="0.82"/><rect x="768.8" y="366" width="5.4" height="14" rx="1.5" fill="#F59E0B" opacity="0.82"/><rect x="776.0" y="366" width="5.4" height="14" rx="1.5" fill="#F59E0B" opacity="0.82"/><rect x="783.2" y="366" width="5.4" height="14" rx="1.5" fill="#F59E0B" opacity="0.82"/><rect x="790.4" y="366" width="5.4" height="14" rx="1.5" fill="#F59E0B" opacity="0.82"/><rect x="797.6" y="366" width="5.4" height="14" rx="1.5" fill="#F59E0B" opacity="0.82"/><rect class="lru-hit" x="804.8" y="366" width="5.4" height="14" rx="1.5" fill="#F59E0B" opacity="0.82"/>
+  <text x="848" y="377" text-anchor="end" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700">40</text>
+
+  <text x="470" y="399" fill="#94A3B8" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="10">Cache hit re-inserts at tail (bright); overflow evicts oldest Map key (left).</text>
+
+  <!-- RIGHT CARD 4: OFFLINE & 404 FALLBACK -->
+  <rect x="456" y="420" width="406" height="106" rx="12" fill="url(#s2Card)" stroke="#059669" stroke-width="1.5"/>
+  <text x="470" y="442" fill="#F8FAFC" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="13" font-weight="700">Offline &amp; Missing-File Fallback</text>
+  <rect x="716" y="427" width="132" height="20" rx="10" fill="#062E22" stroke="#10B981" stroke-width="1"/>
+  <text x="782" y="441" text-anchor="middle" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.6" font-weight="700">1 WARN · NO RETRY</text>
+
+  <rect x="470" y="454" width="378" height="44" rx="7" fill="#060B16" stroke="#1B2E4B" stroke-width="1"/>
+  <text x="480" y="472" fill="#F87171" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.6">[voice] crew 1a2b3c4d failed to load: Error: HTTP 404</text>
+  <text x="480" y="489" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.6">[voice] crew 1a2b3c4d no recording  // session failedSet</text>
+  <text x="470" y="515" fill="#CBD5E1" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="10">Artwork, music &amp; SFX ship locally; offline sessions continue with subtitles.</text>
+
+  <!-- Footer -->
+  <text x="18" y="545" fill="#7C8AA5" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Roboto, sans-serif" font-size="10.5">Failed IDs and hashes go into per-session sets, preventing retry storms when offline.</text>
+  <text x="862" y="545" text-anchor="end" fill="#7C8AA5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2">Source: voice.ts (Junior Crew)</text>
+</svg>

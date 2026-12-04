@@ -5,14 +5,18 @@
 
   **Voice recordings for *Starflight: Junior Crew* (working title *Starflight Dispatch*). The game fetches each clip when its line is spoken, so 194 MiB of audio never ships in the game download.**
 
-  [![Audio: MP3 44.1kHz Mono](https://img.shields.io/badge/Audio-MP3_44.1kHz_Mono-06b6d4?style=flat-square)](#verification-and-audio-specs)
-  [![Bitrate: 128 kbps](https://img.shields.io/badge/Bitrate-128_kbps-0284c7?style=flat-square)](#verification-and-audio-specs)
-  [![Hash: FNV-1a 32-bit](https://img.shields.io/badge/Hash-FNV--1a_32--bit-f59e0b?style=flat-square)](#fnv-1a-specification-and-typescript-client)
-  [![Clips: 1,524 MP3s](https://img.shields.io/badge/Clips-1%2C524_MP3s-10b981?style=flat-square)](#asset-breakdown)
-  [![License: Source-Available Personal-Use](https://img.shields.io/badge/License-Source--Available_Personal--Use-64748b?style=flat-square)](LICENSE.md)
+  [![Audio: MP3 44.1kHz Mono](docs/badges/audio-mp3.svg)](#verification-and-audio-specs)
+  [![Bitrate: 128 kbps](docs/badges/bitrate-128.svg)](#verification-and-audio-specs)
+  [![Hash: FNV-1a 32-bit](docs/badges/hash-fnv1a.svg)](#fnv-1a-specification-and-typescript-client)
+  [![Clips: 1,524 MP3s](docs/badges/clips-1524.svg)](#asset-breakdown)
+  [![License: Source-Available Personal-Use](docs/badges/license-personal.svg)](LICENSE.md)
 
   [Why](#why) | [Features](#features) | [Architecture](#architecture) | [Asset breakdown](#asset-breakdown) | [FNV-1a client](#fnv-1a-specification-and-typescript-client) | [Playback rules](#playback-priority-state-machine) | [Verification](#verification-and-audio-specs) | [License](#attribution-and-license)
 </div>
+
+<p align="center">
+  <img src="docs/dispatch-pipeline.svg" alt="Animated Starflight Dispatch voice loading pipeline: comm ID to aliens/ID.mp3 and banter text through FNV-1a to crew/HASH.mp3" width="100%" />
+</p>
 
 ---
 
@@ -27,7 +31,7 @@ This repository holds the recordings on their own. The game's `voice.ts` fetches
 ### 1. No manifest: file names come from the dialogue itself
 
 <div align="center">
-  <img src="docs/screen-1-zero-manifest-routing.png" alt="Grid of comm table IDs 1 to 556 colored by speaker with the four unrecorded IDs marked, the FNV-1a function, and five real banter lines with their hashes verified against crew/" width="880">
+  <img src="docs/screen-1-zero-manifest-routing.svg" alt="Animated grid of comm table IDs 1 to 556 colored by speaker with the four unrecorded IDs marked, the FNV-1a UTF-8 pipeline, and five real banter lines with their hashes verified against crew/" width="100%" />
   <p><em>Alien and captain lines are found by their comm table ID. Crew banter is found by hashing the exact line text, so the game never downloads an index.</em></p>
 </div>
 
@@ -39,7 +43,7 @@ This repository holds the recordings on their own. The game's `voice.ts` fetches
 ### 2. Streaming, caching and who gets to speak
 
 <div align="center">
-  <img src="docs/screen-2-webaudio-and-priority.png" alt="The six steps voice.ts takes for a comm line, the three-deep comm queue, the banter gate, the two 40-entry LRU caches and the offline fallback" width="880">
+  <img src="docs/screen-2-webaudio-and-priority.svg" alt="Animated six-step voice.ts comm pipeline, three-deep FIFO comm queue, banter yield gate, two 40-entry AudioBuffer LRU caches and single-warn offline fallback" width="100%" />
   <p><em>Comm lines play in order without cutting each other off. Crew banter speaks only when the comm channel is quiet, and a failed fetch costs one warning before the line falls back to text.</em></p>
 </div>
 
@@ -52,28 +56,8 @@ This repository holds the recordings on their own. The game's `voice.ts` fetches
 ## Architecture
 
 <p align="center">
-  <img src="docs/dispatch-pipeline.svg" alt="Starflight Dispatch voice loading pipeline: comm ID to aliens/ID.mp3 and banter text through FNV-1a to crew/HASH.mp3" width="100%" />
+  <img src="docs/architecture-dataflow.svg" alt="Animated runtime architecture data-flow connecting Starflight: Junior Crew (voice.ts) with raw.githubusercontent.com: 40-entry AudioBuffer LRU caches, CORS MP3 fetches, Web Audio filter presets, and offline subtitle fallback" width="100%" />
 </p>
-
-```mermaid
-flowchart LR
-  subgraph Game["Starflight: Junior Crew (voice.ts)"]
-    A["Comm line: lineId 1..556, race, garble"]
-    B["Banter line: exact text from banter.ts"]
-    H["fnv1a32(text): 8 lowercase hex digits"]
-    C1[("aliens LRU: 40 AudioBuffers")]
-    C2[("crew LRU: 40 AudioBuffers")]
-    P["Web Audio graph: species preset, band-pass, static, gain"]
-  end
-  subgraph Repo["This repository on raw.githubusercontent.com"]
-    R1["aliens/ID.mp3 (552)"]
-    R2["crew/HASH.mp3 (972)"]
-  end
-  A -->|"cache miss"| R1
-  B --> H -->|"cache miss"| R2
-  R1 -->|"fetch, decodeAudioData"| C1 --> P
-  R2 -->|"fetch, decodeAudioData"| C2 --> P
-```
 
 The game builds both URLs from fixed base paths in `voice.ts`:
 
@@ -160,23 +144,9 @@ The last line is 84 characters but 85 bytes, because `³` encodes as two UTF-8 b
 
 ## Playback priority state machine
 
-```mermaid
-stateDiagram-v2
-    [*] --> Idle
-    Idle --> Comm: playVoiceLine(id)
-    Idle --> Banter: playCrewVoice(hash), banter on, no comm waiting
-    Banter --> Idle: clip ends
-    Banter --> Comm: playVoiceLine(id) stops the crew clip
-    Comm --> Comm: another comm line arrives, queue it (max 3, drop oldest)
-    Comm --> Comm: line ends, play next in queue
-    Comm --> Idle: line ends, queue empty
-    Comm --> Idle: stopAlienPlayback() when the link or encounter ends
-    note right of Comm
-        Banter requests in this state stay text only.
-        ID 513 and IDs failed this session are skipped.
-        Race 4 and IDs 185 to 187 play as 900 Hz and 400 Hz tones.
-    end note
-```
+<p align="center">
+  <img src="docs/playback-state-machine.svg" alt="Animated playback priority state machine showing IDLE, CREW BANTER, and COMM ACTIVE states, immediate crew preemption, 3-slot FIFO comm queueing, ID 513 skip rules, and Mysterion synthesized tones" width="100%" />
+</p>
 
 Each comm line takes the same path. It stops any crew clip, joins the queue if another comm line is playing, and is skipped if it is `513` or already failed this session. Mysterion IDs play as tones. Anything else comes from the `aliens` cache or is fetched and decoded, then plays through its species preset. When a clip ends, its `onended` handler starts the next queued line.
 
@@ -200,7 +170,7 @@ Every figure in this README was checked against the files on disk:
 | Crew hashes against `banter.ts` | All 972 match the FNV-1a hash of a line from `getAllBanterLines()`; 8 of its 980 entries (dockworker ship nicknames) have no file |
 | MP3 frame headers | The first audio frame of all 1,524 files, after an ID3v2 tag, is MPEG-1 Layer III, 128 kbps, 44.1 kHz, mono |
 | Total size | 203,662,920 bytes (194.23 MiB) |
-| Diagrams | `docs/dispatch-pipeline.svg` and `docs/icon.svg` parse as XML |
+| Diagrams and badges | `docs/icon.svg`, `docs/dispatch-pipeline.svg`, `docs/screen-1-zero-manifest-routing.svg`, `docs/screen-2-webaudio-and-priority.svg`, `docs/architecture-dataflow.svg`, `docs/playback-state-machine.svg` and all 5 badges in `docs/badges/` parse as self-contained vector XML |
 
 To recheck the counts and size from a clone (PowerShell 7):
 
@@ -223,7 +193,7 @@ $a = Get-ChildItem aliens -File; $c = Get-ChildItem crew -File
 | :--- | :--- |
 | `aliens/` | 552 comm line recordings, named by comm table ID |
 | `crew/` | 972 banter recordings, named by FNV-1a hash |
-| `docs/` | `icon.svg`, `dispatch-pipeline.svg` and the two feature screens above |
+| `docs/` | Animated emblem (`icon.svg`), hero pipeline (`dispatch-pipeline.svg`), feature screens (`screen-1-zero-manifest-routing.svg`, `screen-2-webaudio-and-priority.svg`), architecture and state diagrams (`architecture-dataflow.svg`, `playback-state-machine.svg`), and local SVG badges (`docs/badges/`) |
 | `ATTRIBUTION.md` | Provenance and rights holders |
 | `LICENSE.md` | Source-Available Personal-Use License |
 | `CONTRIBUTING.md` | How to report audio problems |
